@@ -42,3 +42,12 @@ class EventSearchView(generics.ListAPIView):
         )
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
+
+class EventDetailView(generics.UpdateAPIView):
+    """Update a single event via PUT."""
+
+    serializer_class = EventSerializer
+    queryset = Event.objects.all()
+    permission_classes = [permissions.IsAdminUser]
+    http_method_names = ["put", "options", "head"]
