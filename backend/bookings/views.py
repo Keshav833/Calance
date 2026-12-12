@@ -1,4 +1,4 @@
-from rest_framework import status
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -11,7 +11,8 @@ from bookings.exceptions import (
     InsufficientSeatsError,
     InvalidTicketsError,
 )
-from bookings.serializers import BookingSerializer
+from bookings.models import Booking
+from bookings.serializers import BookingListSerializer, BookingSerializer
 
 _BOOKING_ERROR_STATUS = {
     EventNotFoundError: status.HTTP_404_NOT_FOUND,
@@ -46,4 +47,20 @@ class BookView(APIView):
         return Response(
             BookingSerializer(booking).data,
             status=status.HTTP_201_CREATED,
+        )
+
+
+class MyBookingsView(generics.ListAPIView):
+    """List the authenticated user's bookings, newest first."""
+
+    serializer_class = BookingListSerializer
+    permission_classes = [IsAuthenticated]
+    pagination_class = None
+
+    def get_queryset(self):
+        """Return only the request user's bookings with events joined."""
+        return (
+            Booking.objects.filter(user=self.request.user)
+            .select_related("event")
+            .order_by("-booked_at", "-id")
         )

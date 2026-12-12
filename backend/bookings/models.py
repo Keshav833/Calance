@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils import timezone
 from events.models import Event
 
 
@@ -38,6 +39,14 @@ class Booking(models.Model):
                 name="bookings_tickets_gte_1",
             )
         ]
+
+    @property
+    def can_be_cancelled(self):
+        """Return True when the booking can still be cancelled."""
+        return (
+            self.status == self.Status.CONFIRMED
+            and self.event.starts_at > timezone.now()
+        )
 
     def __str__(self):
         return f"Booking {self.pk} for {self.event} ({self.tickets} tickets)"
