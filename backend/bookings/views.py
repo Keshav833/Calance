@@ -1,3 +1,49 @@
-from django.shortcuts import render
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-# Create your views here.
+from bookings import services
+from bookings.exceptions import (
+    BookingError,
+    EventNotBookableError,
+    EventNotFoundError,
+    InsufficientSeatsError,
+    InvalidTicketsError,
+)
+from bookings.serializers import BookingSerializer
+
+_BOOKING_ERROR_STATUS = {
+    EventNotFoundError: status.HTTP_404_NOT_FOUND,
+    InvalidTicketsError: status.HTTP_400_BAD_REQUEST,
+    InsufficientSeatsError: status.HTTP_400_BAD_REQUEST,
+    EventNotBookableError: status.HTTP_400_BAD_REQUEST,
+}
+
+
+def _booking_error_response(exc):
+    """Build the HTTP response for a booking domain error."""
+    for exc_type, http_status in _BOOKING_ERROR_STATUS.items():
+        if isinstance(exc, exc_type):
+            if isinstance(exc, InvalidTicketsError):
+                return Response({"tickets": [str(exc)]}, status=http_status)
+            return Response({"detail": str(exc)}, status=http_status)
+    raise exc
+
+
+class BookView(APIView):
+    """Create a booking for an event."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        data = request.data if isinstance(request.data, dict) else {}
+        tickets = data.get("tickets")
+        try:
+            booking = services.book_tickets(request.user, pk, tickets)
+        except BookingError as exc:
+            return _booking_error_response(exc)
+        return Response(
+            BookingSerializer(booking).data,
+            status=status.HTTP_201_CREATED,
+        )
