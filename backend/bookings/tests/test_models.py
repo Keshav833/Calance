@@ -16,7 +16,7 @@ def create_event(**overrides):
         "code": "EVT-1",
         "name": "Event",
         "venue": "Hall",
-        "category": Event.Category.CONCERT,
+        "category": "concert",
         "starts_at": datetime(2030, 1, 1, 20, 0, tzinfo=dt_timezone.utc),
         "price": Decimal("9.99"),
         "seats_available": 10,
