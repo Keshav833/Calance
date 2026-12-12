@@ -1,9 +1,12 @@
-from rest_framework import generics, permissions
+from rest_framework import generics, permissions, status
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from .exceptions import EventsError, EventNotFoundError, InvalidSeatsError
 from .filters import filter_events
 from .models import Event
 from .serializers import EventSearchParamsSerializer, EventSerializer
+from .services import add_seats
 
 
 class EventListCreateView(generics.ListCreateAPIView):
@@ -51,3 +54,34 @@ class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Event.objects.all()
     permission_classes = [permissions.IsAdminUser]
     http_method_names = ["put", "delete", "options", "head"]
+
+
+_EVENTS_ERROR_STATUS = {
+    EventNotFoundError: status.HTTP_404_NOT_FOUND,
+    InvalidSeatsError: status.HTTP_400_BAD_REQUEST,
+}
+
+
+def _events_error_response(exc):
+    """Build the HTTP response for an events domain error."""
+    for exc_type, http_status in _EVENTS_ERROR_STATUS.items():
+        if isinstance(exc, exc_type):
+            if isinstance(exc, InvalidSeatsError):
+                return Response({"seats": [str(exc)]}, status=http_status)
+            return Response({"detail": str(exc)}, status=http_status)
+    raise exc
+
+
+class AddSeatsView(APIView):
+    """Add seats to an existing event (admin only)."""
+
+    permission_classes = [permissions.IsAdminUser]
+
+    def post(self, request, pk):
+        data = request.data if isinstance(request.data, dict) else {}
+        seats = data.get("seats")
+        try:
+            event = add_seats(pk, seats)
+        except EventsError as exc:
+            return _events_error_response(exc)
+        return Response(EventSerializer(event).data, status=status.HTTP_200_OK)
