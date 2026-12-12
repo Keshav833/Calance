@@ -5,7 +5,10 @@ from rest_framework.views import APIView
 
 from bookings import services
 from bookings.exceptions import (
+    BookingAlreadyCancelledError,
     BookingError,
+    BookingNotFoundError,
+    EventAlreadyStartedError,
     EventNotBookableError,
     EventNotFoundError,
     InsufficientSeatsError,
@@ -16,9 +19,12 @@ from bookings.serializers import BookingListSerializer, BookingSerializer
 
 _BOOKING_ERROR_STATUS = {
     EventNotFoundError: status.HTTP_404_NOT_FOUND,
+    BookingNotFoundError: status.HTTP_404_NOT_FOUND,
     InvalidTicketsError: status.HTTP_400_BAD_REQUEST,
     InsufficientSeatsError: status.HTTP_400_BAD_REQUEST,
     EventNotBookableError: status.HTTP_400_BAD_REQUEST,
+    BookingAlreadyCancelledError: status.HTTP_400_BAD_REQUEST,
+    EventAlreadyStartedError: status.HTTP_400_BAD_REQUEST,
 }
 
 
@@ -63,4 +69,20 @@ class MyBookingsView(generics.ListAPIView):
             Booking.objects.filter(user=self.request.user)
             .select_related("event")
             .order_by("-booked_at", "-id")
+        )
+
+
+class CancelBookingView(APIView):
+    """Cancel the authenticated user's booking."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        try:
+            booking = services.cancel_booking(request.user, pk)
+        except BookingError as exc:
+            return _booking_error_response(exc)
+        return Response(
+            BookingListSerializer(booking).data,
+            status=status.HTTP_200_OK,
         )
