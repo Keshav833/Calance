@@ -2,6 +2,7 @@ from datetime import datetime, timezone as dt_timezone
 from decimal import Decimal
 
 import pytest
+from django.db import IntegrityError, transaction
 
 from bookings.models import Booking
 from events.models import Event
@@ -77,3 +78,15 @@ class TestBookingModel:
         event.delete()
 
         assert not Booking.objects.filter(pk=booking.pk).exists()
+
+    def test_tickets_check_constraint_rejects_zero(self, user):
+        event = create_event()
+
+        with pytest.raises(IntegrityError):
+            with transaction.atomic():
+                Booking.objects.create(
+                    user=user,
+                    event=event,
+                    tickets=0,
+                    total_price=Decimal("0.00"),
+                )
