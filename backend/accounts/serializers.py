@@ -25,3 +25,12 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         """Create the user with a hashed password."""
         return User.objects.create_user(**validated_data)
+
+
+class MeSerializer(serializers.ModelSerializer):
+    """Serialize the current user's public profile."""
+
+    class Meta:
+        model = User
+        fields = ("id", "username", "email", "is_staff")
+        read_only_fields = ("id", "username", "email", "is_staff")

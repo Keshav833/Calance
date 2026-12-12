@@ -1,7 +1,7 @@
-from rest_framework.generics import CreateAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.generics import CreateAPIView, RetrieveAPIView
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
-from .serializers import RegisterSerializer
+from .serializers import MeSerializer, RegisterSerializer
 
 
 class RegisterView(CreateAPIView):
@@ -9,3 +9,13 @@ class RegisterView(CreateAPIView):
 
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+
+
+class MeView(RetrieveAPIView):
+    """Return the authenticated user's profile."""
+
+    serializer_class = MeSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
