@@ -44,10 +44,10 @@ class EventSearchView(generics.ListAPIView):
         return Response(serializer.data)
 
 
-class EventDetailView(generics.UpdateAPIView):
-    """Update a single event via PUT."""
+class EventDetailView(generics.RetrieveUpdateDestroyAPIView):
+    """Update or delete a single event."""
 
     serializer_class = EventSerializer
     queryset = Event.objects.all()
     permission_classes = [permissions.IsAdminUser]
-    http_method_names = ["put", "options", "head"]
+    http_method_names = ["put", "delete", "options", "head"]
