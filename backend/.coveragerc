@@ -1,0 +1,9 @@
+[run]
+branch = True
+omit =
+    venv/*
+    */migrations/*
+    manage.py
+    config/*
+    */tests/*
+    conftest.py
