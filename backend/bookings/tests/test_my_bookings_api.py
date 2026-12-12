@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 from decimal import Decimal
 
 import pytest
@@ -21,7 +21,7 @@ def create_event(**overrides):
         "name": "Event",
         "venue": "Hall",
         "category": "concert",
-        "starts_at": "2030-01-01T20:00:00Z",
+        "starts_at": datetime(2030, 1, 1, 20, 0, tzinfo=dt_timezone.utc),
         "price": "499.50",
         "seats_available": 10,
     }

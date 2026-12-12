@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -18,7 +18,7 @@ def create_event(**overrides):
         "name": "Event",
         "venue": "Hall",
         "category": "concert",
-        "starts_at": "2030-01-01T20:00:00Z",
+        "starts_at": datetime(2030, 1, 1, 20, 0, tzinfo=dt_timezone.utc),
         "price": "9.99",
         "seats_available": 10,
     }
@@ -58,7 +58,9 @@ class TestCanBeCancelled:
             assert booking.can_be_cancelled is False
 
     def test_confirmed_started_event_cannot_be_cancelled(self, user):
-        event = create_event(starts_at="2000-01-01T00:00:00Z")
+        event = create_event(
+            starts_at=datetime(2000, 1, 1, 0, 0, tzinfo=dt_timezone.utc)
+        )
         booking = create_booking(user, event)
 
         assert booking.can_be_cancelled is False
