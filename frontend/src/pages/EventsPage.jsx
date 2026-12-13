@@ -11,7 +11,8 @@ const PARAM_KEYS = [
 ];
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 const inputClass =
-  "w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+  "w-full rounded-md border border-outline-variant bg-surface-elevated px-3 py-2 font-body text-body-sm text-on-surface shadow-sm placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30";
+const labelClass = "block font-label text-label-sm text-on-surface-variant";
 
 const filtersFromParams = (params) =>
   Object.fromEntries(PARAM_KEYS.map((k) => [k, params.get(k) ?? ""]));
@@ -79,7 +80,7 @@ export default function EventsPage() {
   }, [filters]);
 
   const field = (key, label, props = {}) => (
-    <label className="block text-xs font-medium text-gray-600">
+    <label className={labelClass}>
       {label}
       <input
         {...props}
@@ -94,20 +95,20 @@ export default function EventsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Events</h1>
-          <p className="mt-1 text-sm text-gray-600">Browse upcoming events and book tickets.</p>
+          <h1 className="font-headline text-headline-md text-on-surface">Events</h1>
+          <p className="mt-1 font-body text-body-sm text-on-surface-variant">Browse upcoming events and book tickets.</p>
         </div>
         {hasFilters(filters) && (
-          <button type="button" onClick={clear} className="text-sm font-medium text-indigo-700 hover:underline">
+          <button type="button" onClick={clear} className="font-label text-label-md text-primary hover:text-primary-hover">
             Clear filters
           </button>
         )}
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm md:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-6 grid grid-cols-2 gap-3 rounded-lg border border-outline-variant bg-surface-container p-4 shadow-sm md:grid-cols-3 lg:grid-cols-6">
         {field("name", "Name")}
         {field("venue", "Venue")}
-        <label className="block text-xs font-medium text-gray-600">
+        <label className={labelClass}>
           Category
           <select value={draft.category} onChange={onSelect("category")} className={`${inputClass} mt-1`}>
             <option value="">All</option>
@@ -123,7 +124,7 @@ export default function EventsPage() {
       </div>
 
       {(rangeError || error) && (
-        <div role="alert" className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-md bg-error-surface px-4 py-3 font-body text-body-sm text-error">
           {rangeError || error}
           {error && (
             <button type="button" onClick={() => window.location.reload()} className="ml-3 font-medium underline">
@@ -136,13 +137,13 @@ export default function EventsPage() {
       {loading ? (
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-44 animate-pulse rounded-lg border border-gray-200 bg-white" />
+            <div key={i} className="h-44 animate-pulse rounded-lg border border-outline-variant bg-surface-container" />
           ))}
         </div>
       ) : events.length === 0 && !error && !rangeError ? (
-        <div className="mt-10 rounded-lg border border-dashed border-gray-300 bg-white p-12 text-center">
-          <p className="text-gray-600">No events match your filters.</p>
-          <button type="button" onClick={clear} className="mt-3 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        <div className="mt-10 rounded-lg border border-dashed border-outline-variant bg-surface-container p-12 text-center">
+          <p className="font-body text-body-md text-on-surface-variant">No events match your filters.</p>
+          <button type="button" onClick={clear} className="mt-3 rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover">
             Clear filters
           </button>
         </div>
