@@ -8,8 +8,8 @@ import { formatDateTime, formatPrice } from "../utils/format";
 
 const badge = (status) =>
   status === "confirmed"
-    ? "bg-green-100 text-green-700"
-    : "bg-gray-200 text-gray-600";
+    ? "bg-status-warm text-on-status-warm"
+    : "bg-status-muted text-on-status-muted";
 
 export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
@@ -48,11 +48,11 @@ export default function MyBookingsPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-gray-900">My Bookings</h1>
-      <p className="mt-1 text-sm text-gray-600">View and manage your ticket bookings.</p>
+      <h1 className="font-headline text-headline-md text-on-surface">My Bookings</h1>
+      <p className="mt-1 font-body text-body-sm text-on-surface-variant">View and manage your ticket bookings.</p>
 
       {error && (
-        <div role="alert" className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-md bg-error-surface px-4 py-3 font-body text-body-sm text-on-error-surface">
           {error}
           <button type="button" onClick={load} className="ml-3 font-medium underline">Retry</button>
         </div>
@@ -61,41 +61,41 @@ export default function MyBookingsPage() {
       {loading ? (
         <div className="mt-6 space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-28 animate-pulse rounded-lg border border-gray-200 bg-white" />
+            <div key={i} className="h-28 animate-pulse rounded-lg border border-outline-variant bg-surface-container" />
           ))}
         </div>
       ) : bookings.length === 0 && !error ? (
-        <div className="mt-10 rounded-lg border border-dashed border-gray-300 bg-white p-12 text-center">
-          <p className="text-gray-600">You have no bookings yet.</p>
-          <Link to="/" className="mt-3 inline-block rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+        <div className="mt-10 rounded-lg border border-dashed border-outline-variant bg-surface-container p-12 text-center">
+          <p className="font-body text-body-md text-on-surface-variant">You have no bookings yet.</p>
+          <Link to="/" className="mt-3 inline-block rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover">
             Browse events
           </Link>
         </div>
       ) : (
         <div className="mt-6 space-y-4">
           {bookings.map((b) => (
-            <article key={b.id} className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+            <article key={b.id} className="rounded-lg border border-outline-variant bg-surface-container p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-gray-900">{b.event.name}</h2>
-                  <p className="text-sm text-gray-600">{b.event.venue}</p>
-                  <p className="mt-1 text-sm text-gray-500">{formatDateTime(b.event.starts_at)}</p>
+                  <h2 className="font-headline text-title-lg text-on-surface">{b.event.name}</h2>
+                  <p className="font-body text-body-sm text-on-surface-variant">{b.event.venue}</p>
+                  <p className="mt-1 font-body text-body-sm text-on-surface-variant">{formatDateTime(b.event.starts_at)}</p>
                 </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-medium capitalize ${badge(b.status)}`}>
+                <span className={`rounded-full px-3 py-1 font-label text-label-sm capitalize ${badge(b.status)}`}>
                   {b.status}
                 </span>
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-                <div className="text-sm text-gray-600">
-                  <span className="font-medium">{b.tickets}</span> ticket(s) · Total{" "}
-                  <span className="font-bold text-gray-900">{formatPrice(b.total_price)}</span>
-                  <span className="ml-2 text-gray-400">Booked {formatDateTime(b.booked_at)}</span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant pt-4">
+                <div className="font-body text-body-sm text-on-surface-variant">
+                  <span className="font-semibold text-on-surface">{b.tickets}</span> ticket(s) · Total{" "}
+                  <span className="font-bold text-on-surface">{formatPrice(b.total_price)}</span>
+                  <span className="ml-2">Booked {formatDateTime(b.booked_at)}</span>
                 </div>
                 {b.can_cancel && (
                   <button
                     type="button"
                     onClick={() => { setCancelling(b); setDialogError(""); }}
-                    className="rounded-md border border-red-300 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                    className="rounded-md border border-on-error-surface px-3 py-1.5 font-label text-label-md text-on-error-surface hover:bg-error-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-on-error-surface"
                   >
                     Cancel
                   </button>
