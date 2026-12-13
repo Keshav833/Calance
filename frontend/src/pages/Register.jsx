@@ -8,6 +8,26 @@ const inputClass =
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function Field({ name, label, type = "text", autoComplete, value, onChange, error }) {
+  return (
+    <div>
+      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={onChange}
+        className={inputClass}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
+  );
+}
+
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -49,15 +69,15 @@ export default function Register() {
     }
   };
 
-  const Field = ({ name, label, type = "text", autoComplete }) => (
-    <div>
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
-        {label}
-      </label>
-      <input id={name} name={name} type={type} autoComplete={autoComplete} value={form[name]} onChange={set(name)} className={inputClass} />
-      {fieldErrors[name] && <p className="mt-1 text-sm text-red-600">{fieldErrors[name][0]}</p>}
-    </div>
-  );
+  const fieldProps = (name, label, type = "text", autoComplete) => ({
+    name,
+    label,
+    type,
+    autoComplete,
+    value: form[name],
+    onChange: set(name),
+    error: fieldErrors[name]?.[0],
+  });
 
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-16">
@@ -71,10 +91,10 @@ export default function Register() {
           </div>
         )}
 
-        <Field name="username" label="Username" autoComplete="username" />
-        <Field name="email" label="Email" type="email" autoComplete="email" />
-        <Field name="password" label="Password" type="password" autoComplete="new-password" />
-        <Field name="confirmPassword" label="Confirm password" type="password" autoComplete="new-password" />
+        <Field {...fieldProps("username", "Username", "text", "username")} />
+        <Field {...fieldProps("email", "Email", "email", "email")} />
+        <Field {...fieldProps("password", "Password", "password", "new-password")} />
+        <Field {...fieldProps("confirmPassword", "Confirm password", "password", "new-password")} />
 
         <button
           type="submit"
