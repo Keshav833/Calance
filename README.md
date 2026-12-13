@@ -1,4 +1,4 @@
-# Event Ticket Booking System
+# CALANCE :- Event Ticket Booking System
 
 A full-stack event ticket booking application built for the Incubyte TDD kata. Users register, browse and search upcoming events, book tickets and cancel bookings (seats are returned to the event). Admins manage events (create, edit, delete, add seats) through the same API and a dedicated UI.
 
@@ -63,7 +63,7 @@ python manage.py runserver        # http://localhost:8000  (API under /api)
 
 | User | Username | Password | Role |
 |---|---|---|---|
-| Admin | `admin` | `admin12` | staff |
+| Admin | `admin` | `admin123` | staff |
 | Demo | `demo` | `demo123` | regular user |
 
 These defaults are for local development only; they are not used on the hosted site.
@@ -121,7 +121,6 @@ The frontend tests mock the API layer, so they do not replace a manual end-to-en
 
 ## Screenshots
 
-## Screenshots
 
 ![Login](https://drive.google.com/uc?export=view&id=1_ic_eVw2yAzQ14C9jl22HIcP6FlMuRhD)
 ![Register](https://drive.google.com/uc?export=view&id=1CfDC7AmEJj3op9m2ctQGsnPE3d6HFMLL)
