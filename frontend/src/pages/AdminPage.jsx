@@ -41,26 +41,26 @@ export default function AdminPage() {
   };
 
   const btn =
-    "rounded-md px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+    "rounded-md px-3 py-1.5 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin</h1>
-          <p className="mt-1 text-sm text-gray-600">Manage events (upcoming events only).</p>
+          <h1 className="font-headline text-headline-md text-on-surface">Admin</h1>
+          <p className="mt-1 font-body text-body-sm text-on-surface-variant">Manage events (upcoming events only).</p>
         </div>
         <button
           type="button"
           onClick={() => setEditing({})}
-          className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          className="rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container"
         >
           Add event
         </button>
       </div>
 
       {error && (
-        <div role="alert" className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 rounded-md bg-error-surface px-4 py-3 font-body text-body-sm text-on-error-surface">
           {error}
           <button type="button" onClick={load} className="ml-3 font-medium underline">Retry</button>
         </div>
@@ -69,42 +69,42 @@ export default function AdminPage() {
       {loading ? (
         <div className="mt-6 space-y-3">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-14 animate-pulse rounded-lg border border-gray-200 bg-white" />
+            <div key={i} className="h-14 animate-pulse rounded-lg border border-outline-variant bg-surface-container" />
           ))}
         </div>
       ) : events.length === 0 && !error ? (
-        <div className="mt-10 rounded-lg border border-dashed border-gray-300 bg-white p-12 text-center text-gray-600">
+        <div className="mt-10 rounded-lg border border-dashed border-outline-variant bg-surface-container p-12 text-center font-body text-body-md text-on-surface-variant">
           No upcoming events.
         </div>
       ) : (
         <>
           {/* One horizontally-scrollable table for all sizes; no separate mobile card layout. */}
-          <div className="mt-6 overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
-            <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50">
+          <div className="mt-6 overflow-x-auto rounded-lg border border-outline-variant bg-surface-container shadow-sm">
+            <table className="min-w-full divide-y divide-outline-variant font-body text-body-sm">
+              <thead className="bg-surface-elevated">
                 <tr>
                   {["Code", "Name", "Venue", "Category", "Date", "Price", "Seats", "Actions"].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left font-medium text-gray-600">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left font-label text-label-sm text-on-surface-variant">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-outline-variant">
                 {events.map((e) => (
                   <tr key={e.id}>
-                    <td className="px-4 py-3 font-mono text-xs">{e.code}</td>
-                    <td className="px-4 py-3 font-medium">{e.name}</td>
-                    <td className="px-4 py-3">{e.venue}</td>
+                    <td className="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">{e.code}</td>
+                    <td className="px-4 py-3 font-semibold text-on-surface">{e.name}</td>
+                    <td className="px-4 py-3 text-on-surface-variant">{e.venue}</td>
                     <td className="px-4 py-3">
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${CATEGORY_STYLES[e.category] ?? "bg-gray-100 text-gray-700"}`}>{e.category}</span>
+                      <span className={`rounded-full px-2 py-0.5 font-label text-label-sm capitalize ${CATEGORY_STYLES[e.category] ?? "bg-surface-elevated text-on-surface-variant"}`}>{e.category}</span>
                     </td>
-                    <td className="px-4 py-3">{formatDateTime(e.starts_at)}</td>
-                    <td className="px-4 py-3">{formatPrice(e.price)}</td>
-                    <td className="px-4 py-3">{e.seats_available}</td>
+                    <td className="px-4 py-3 text-on-surface-variant">{formatDateTime(e.starts_at)}</td>
+                    <td className="px-4 py-3 text-on-surface">{formatPrice(e.price)}</td>
+                    <td className="px-4 py-3 text-on-surface">{e.seats_available}</td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => setEditing(e)} className={`${btn} bg-gray-100 text-gray-700 hover:bg-gray-200`}>Edit</button>
-                        <button type="button" onClick={() => setSeatsEvent(e)} className={`${btn} bg-indigo-50 text-indigo-700 hover:bg-indigo-100`}>Add seats</button>
-                        <button type="button" onClick={() => setDeleting(e)} className={`${btn} bg-red-50 text-red-700 hover:bg-red-100`}>Delete</button>
+                        <button type="button" onClick={() => setEditing(e)} className={`${btn} bg-surface-elevated text-on-surface-variant hover:bg-outline`}>Edit</button>
+                        <button type="button" onClick={() => setSeatsEvent(e)} className={`${btn} border border-primary text-primary hover:bg-surface-elevated`}>Add seats</button>
+                        <button type="button" onClick={() => setDeleting(e)} className={`${btn} border border-on-error-surface text-on-error-surface hover:bg-error-surface`}>Delete</button>
                       </div>
                     </td>
                   </tr>
