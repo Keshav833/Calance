@@ -6,7 +6,7 @@ import {
   seatLabel,
 } from "../utils/format";
 
-const CATEGORY_IMAGES = {
+export const CATEGORY_IMAGES = {
   concert:
     "https://user73965.na.imgto.link/public/20261213/104f3e3c6dc4bd147cc0190e-images-2.avif",
   conference:

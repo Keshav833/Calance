@@ -41,7 +41,7 @@ describe("EventDetailPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Walt Disney Concert Hall")).toBeInTheDocument();
     expect(screen.getByText("EVT-204")).toBeInTheDocument();
-    expect(screen.getByText("concert", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("concert")).toBeInTheDocument();
     expect(screen.getByText(/12 seats left/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /back to events/i })).toHaveAttribute(
       "href",
