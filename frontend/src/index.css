@@ -53,5 +53,8 @@
 }
 
 body {
-  @apply bg-surface font-body text-on-surface antialiased;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
