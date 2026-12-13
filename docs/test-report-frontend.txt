@@ -1,0 +1,105 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/Github_Repos/event-ticket-booking/frontend[39m
+
+ [32m✓[39m src/api/errors.test.js [2m([22m[2m5 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/context/AuthContext.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[90m 135[2mms[22m[39m
+[90mstderr[2m | src/components/Routes.test.jsx[2m > [22m[2mroute guards[2m > [22m[2mProtectedRoute redirects to /login when logged out
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/components/Routes.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[90m 175[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 487[2mms[22m[39m
+   [33m[2m✓[22m[39m EventCard[2m > [22mshows a normal event with an enabled book button [33m375[2mms[22m[39m
+[90mstderr[2m | src/components/BookingModal.test.jsx[2m > [22m[2mBookingModal[2m > [22m[2mcalls onBooked and onClose on success
+[22m[39mWarning: An update to BookingModal inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at BookingModal (D:\Github_Repos\event-ticket-booking\frontend\src\components\BookingModal.jsx:12:25)
+
+ [32m✓[39m src/components/BookingModal.test.jsx [2m([22m[2m3 tests[22m[2m)[22m[33m 614[2mms[22m[39m
+[90mstderr[2m | src/pages/MyBookingsPage.test.jsx[2m > [22m[2mMyBookingsPage[2m > [22m[2mshows the empty state with a link to events
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/pages/AdminPage.test.jsx[2m > [22m[2mAdminPage[2m > [22m[2mlists events with actions and an Add event button
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/pages/EventsPage.test.jsx[2m > [22m[2mEventsPage filters[2m > [22m[2muses listEvents when no filters are set
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/pages/EventsPage.booking.test.jsx[2m > [22m[2mEventsPage booking[2m > [22m[2mupdates the seat count after a successful booking
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/pages/Login.test.jsx[2m > [22m[2mLogin page[2m > [22m[2mshows client-side validation errors and does not call login
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+[90mstderr[2m | src/pages/Login.test.jsx[2m > [22m[2mLogin page[2m > [22m[2mcalls login with credentials and disables submit while pending
+[22m[39mWarning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (D:\Github_Repos\event-ticket-booking\frontend\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+Warning: An update to Login inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Login (D:\Github_Repos\event-ticket-booking\frontend\src\pages\Login.jsx:14:42)
+    at Router (D:\Github_Repos\event-ticket-booking\frontend\node_modules\react-router\dist\umd\react-router.development.js:1203:17)
+    at MemoryRouter (D:\Github_Repos\event-ticket-booking\frontend\node_modules\react-router\dist\umd\react-router.development.js:1097:7)
+
+ [32m✓[39m src/pages/EventsPage.booking.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 898[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsPage booking[2m > [22mupdates the seat count after a successful booking [33m893[2mms[22m[39m
+ [32m✓[39m src/pages/EventsPage.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 918[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsPage filters[2m > [22mshows the empty state with a Clear button [33m372[2mms[22m[39m
+ [32m✓[39m src/pages/MyBookingsPage.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1127[2mms[22m[39m
+   [33m[2m✓[22m[39m MyBookingsPage[2m > [22mshows the empty state with a link to events [33m317[2mms[22m[39m
+   [33m[2m✓[22m[39m MyBookingsPage[2m > [22mcancel flow updates the row and shows a toast [33m390[2mms[22m[39m
+ [32m✓[39m src/pages/Login.test.jsx [2m([22m[2m5 tests[22m[2m)[22m[33m 1256[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mshows client-side validation errors and does not call login [33m390[2mms[22m[39m
+   [33m[2m✓[22m[39m Login page[2m > [22mkeeps input focus while typing [33m392[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1764[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminPage[2m > [22mlists events with actions and an Add event button [33m542[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminPage[2m > [22mdelete flow confirms, warns about bookings, and refreshes [33m463[2mms[22m[39m
+   [33m[2m✓[22m[39m AdminPage[2m > [22madd seats shows the new total and calls addSeats [33m470[2mms[22m[39m
+ [32m✓[39m src/components/EventForm.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2192[2mms[22m[39m
+   [33m[2m✓[22m[39m EventForm[2m > [22mshows client validation errors and does not submit [33m473[2mms[22m[39m
+   [33m[2m✓[22m[39m EventForm[2m > [22mkeeps input focus while typing [33m467[2mms[22m[39m
+   [33m[2m✓[22m[39m EventForm[2m > [22mshows the duplicate code error under the code field [33m1180[2mms[22m[39m
+ [32m✓[39m src/api/events.test.js [2m([22m[2m3 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+[90mstderr[2m | src/pages/Register.test.jsx[2m > [22m[2mRegister page[2m > [22m[2mkeeps input focus while typing
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m src/utils/format.test.js [2m([22m[2m3 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/api/bookings.test.js [2m([22m[2m2 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m✓[39m src/pages/Register.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 1031[2mms[22m[39m
+   [33m[2m✓[22m[39m Register page[2m > [22mkeeps input focus while typing [33m1027[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
+[2m   Start at [22m 15:39:01
+[2m   Duration [22m 13.94s[2m (transform 1.60s, setup 12.01s, collect 15.64s, tests 10.63s, environment 52.67s, prepare 7.72s)[22m
+
