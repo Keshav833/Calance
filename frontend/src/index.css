@@ -14,6 +14,9 @@
   --color-on-primary: #ffffff;
   --color-primary-hover: #963009;
   --color-on-primary-hover: #ffffff;
+  --color-primary-subtle: rgba(176, 58, 13, 0.12);
+  --color-primary-subtle-hover: rgba(176, 58, 13, 0.22);
+  --color-primary-outline: rgba(176, 58, 13, 0.5);
   --color-disabled-surface: #f1f3f6;
   --color-on-disabled-surface: #667085;
   --color-error-surface: #fef2f2;
@@ -51,6 +54,9 @@
   --color-on-primary: #0e1015;
   --color-primary-hover: #f07d4b;
   --color-on-primary-hover: #0e1015;
+  --color-primary-subtle: rgba(232, 111, 58, 0.15);
+  --color-primary-subtle-hover: rgba(232, 111, 58, 0.25);
+  --color-primary-outline: rgba(232, 111, 58, 0.5);
   --color-disabled-surface: #1e222d;
   --color-on-disabled-surface: #8b93a1;
   --color-error-surface: #291619;
