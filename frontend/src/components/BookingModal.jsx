@@ -121,6 +121,9 @@ export default function BookingModal({ event, onClose, onBooked }) {
         <p className="mt-4 text-right font-headline text-headline-md text-on-surface">
           Total: {formatPrice(Number(event.price) * tickets)}
         </p>
+        <p className="mt-3 border-t border-outline-variant pt-3 font-body text-body-sm text-on-surface-variant">
+          Bookings can be cancelled until the event starts; the seats then return to the event.
+        </p>
 
         <div className="mt-5 flex justify-end gap-3">
           <button
