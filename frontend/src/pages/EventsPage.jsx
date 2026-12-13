@@ -95,7 +95,12 @@ export default function EventsPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-headline text-headline-md text-on-surface">Events</h1>
+          <h1 className="font-headline text-headline-lg text-on-surface">Upcoming Events</h1>
+          {!loading && !error && !rangeError && (
+            <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+              {events.length} event{events.length === 1 ? "" : "s"}
+            </span>
+          )}
           <p className="mt-1 font-body text-body-sm text-on-surface-variant">Browse upcoming events and book tickets.</p>
         </div>
         {hasFilters(filters) && (
@@ -105,7 +110,7 @@ export default function EventsPage() {
         )}
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 rounded-lg border border-outline-variant bg-surface-container p-4 shadow-sm md:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-6 flex flex-wrap items-end gap-3 rounded-md border border-outline-variant bg-surface-container p-4 shadow-sm">
         {field("name", "Name")}
         {field("venue", "Venue")}
         <label className={labelClass}>
