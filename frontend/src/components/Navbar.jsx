@@ -1,10 +1,19 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import ThemeToggle from "./ThemeToggle";
+import { Button } from "./ui";
 
 const linkClass = ({ isActive }) =>
-  `rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-    isActive ? "bg-indigo-50 text-indigo-700" : "text-gray-700 hover:bg-gray-100"
+  `relative py-gutter-xs font-label text-label-lg transition-colors duration-200 ${
+    isActive ? "text-on-surface" : "text-on-surface-variant hover:text-on-surface"
   }`;
+
+const LOGO_URL =
+  "https://user73965.na.imgto.link/public/20261213/6feeff553b11ec65b7c61681-vibrant-ticket-c-logo.avif";
+
+const BrandMark = () => (
+  <img src={LOGO_URL} alt="" width="28" height="28" className="shrink-0 rounded" />
+);
 
 export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -16,51 +25,57 @@ export default function Navbar() {
   };
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="text-lg font-bold text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
-          TicketBook
-        </Link>
+    <header className="glass-header sticky top-0 z-30 h-header-height border-b border-outline-variant">
+      <nav className="mx-auto flex h-full max-w-7xl flex-wrap items-center justify-between gap-gutter-lg px-gutter-lg md:px-gutter-2xl">
+        <div className="flex items-center gap-gutter-2xl">
+          <Link to="/" className="flex items-center gap-gutter-sm rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <BrandMark />
+            <span className="font-headline text-title-lg tracking-tight text-on-surface">Cadence</span>
+          </Link>
 
-        <div className="flex flex-wrap items-center gap-1">
-          <NavLink to="/" end className={linkClass}>
-            Events
-          </NavLink>
           {isAuthenticated && (
-            <NavLink to="/bookings" className={linkClass}>
-              My Bookings
-            </NavLink>
-          )}
-          {isAdmin && (
-            <NavLink to="/admin" className={linkClass}>
-              Admin
-            </NavLink>
+            <div className="hidden items-center gap-gutter-xl sm:flex">
+              <NavLink to="/" end className={linkClass}>
+                {({ isActive }) => (
+                  <>
+                    <span className="font-label text-label-lg">Explore Events</span>
+                    {isActive && <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" aria-hidden="true" />}
+                  </>
+                )}
+              </NavLink>
+              <NavLink to="/bookings" className={linkClass}>
+                <span className="font-label text-label-lg">My Bookings</span>
+              </NavLink>
+            </div>
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-gutter-md">
+          <ThemeToggle />
           {isAuthenticated ? (
             <>
-              <span className="text-sm text-gray-600">{user?.username}</span>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="rounded-md bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              >
-                Logout
-              </button>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="hidden items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant transition-colors hover:border-outline hover:text-on-surface sm:inline-flex"
+                >
+                  Admin
+                </Link>
+              )}
+              <div className="flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container py-gutter-xs pl-gutter-xs pr-gutter-md">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-elevated font-label text-label-md text-on-surface">
+                  {user?.username?.slice(0, 2).toUpperCase()}
+                </span>
+                <span className="hidden font-label text-label-md text-on-surface-variant md:inline">{user?.username}</span>
+              </div>
+              <Button variant="secondary" onClick={handleLogout}>Logout</Button>
             </>
           ) : (
             <>
-              <Link to="/login" className="text-sm font-medium text-indigo-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded">
+              <Link to="/login" className="rounded font-label text-label-lg text-primary hover:text-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 Login
               </Link>
-              <Link
-                to="/register"
-                className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-              >
-                Register
-              </Link>
+              <Button onClick={() => navigate("/register")}>Register</Button>
             </>
           )}
         </div>

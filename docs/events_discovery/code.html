@@ -1,0 +1,699 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0E1015',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'surface-container': '#161922',
+        'on-surface-container': '#F3F4F6',
+        'surface-elevated': '#1C202B',
+        'on-surface-elevated': '#F3F4F6',
+        'outline': '#323846',
+        'outline-variant': '#262B36',
+        'primary': '#E86F3A',
+        'on-primary': '#0E1015',
+        'primary-hover': '#F07D4B',
+        'on-primary-hover': '#0E1015',
+        'disabled-surface': '#1E222D',
+        'on-disabled-surface': '#8B93A1',
+        'category-concert': '#1E2238',
+        'on-category-concert': '#A5B4FC',
+        'category-conference': '#132A24',
+        'on-category-conference': '#6EE7B7',
+        'category-sports': '#122636',
+        'on-category-sports': '#7DD3FC',
+        'category-theatre': '#2A1B33',
+        'on-category-theatre': '#D8B4FE',
+        'status-warm': '#2A1D17',
+        'on-status-warm': '#FDBA8C',
+        'status-neutral': '#1C202B',
+        'on-status-neutral': '#D1D5DB',
+        'status-muted': '#1A1D26',
+        'on-status-muted': '#9CA3AF',
+        'error-surface': '#291619',
+        'on-error-surface': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Sticky 64px) -->
+    <header class="sticky top-0 z-30 h-header-height border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto h-full px-gutter-lg md:px-gutter-2xl flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Mark & Primary Nav -->
+        <div class="flex items-center gap-gutter-2xl">
+          <a href="#top" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#161922" stroke="#262B36" stroke-width="1.5"></rect>
+              <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="#E86F3A" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="8" cy="15" r="1.5" fill="#F3F4F6"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Cadence</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-gutter-xl">
+            <a href="#explore" aria-current="page" class="relative py-gutter-xs font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explore Events</span>
+              <span class="absolute left-0 right-0 -bottom-1 h-0.5 bg-primary rounded-full" aria-hidden="true"></span>
+            </a>
+            <a href="#bookings" class="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">My Bookings</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right: Admin Badge Link & User Avatar/Logout Menu -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#admin" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs text-on-surface-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-md">Admin</span>
+          </a>
+
+          <div class="relative" id="user-menu-container">
+            <button id="user-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Maya Kapoor" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-container border border-outline-variant pl-gutter-xs pr-gutter-md py-gutter-xs text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-elevated border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">MK</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Maya</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="user-menu-dropdown" role="menu" aria-labelledby="user-menu-button" hidden class="absolute right-0 mt-gutter-sm w-56 rounded-md bg-surface-container border border-outline-variant p-gutter-sm z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-variant mb-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maya Kapoor</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">maya.kapoor@cadence.io</p>
+              </div>
+              <a href="#bookings" role="menuitem" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-sm">My Bookings</span>
+              </a>
+              <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-sm">Log out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-gutter-2xl py-section flex flex-col gap-gutter-2xl">
+
+      <!-- Page Header & Single-Row Frosted Filter Toolbar -->
+      <section aria-labelledby="page-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+          <h1 id="page-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Upcoming Events</h1>
+          <span id="results-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 9 events</span>
+        </div>
+
+        <!-- Compact Single-Row Neumorphic Filter Bar -->
+        <form id="filter-form" class="rounded-md bg-surface-container border border-outline-variant/60 p-gutter-md shadow-[6px_6px_14px_#07080B,-5px_-5px_12px_#1E222E]" onsubmit="return false;">
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-gutter-sm">
+
+            <!-- Keyword Search -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center flex-1 min-w-[180px]">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Keyword search</span>
+              <span class="material-symbols-outlined absolute left-gutter-md text-body-md text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="filter-keyword" type="search" placeholder="Search events..." class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] pl-9 pr-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Venue Search -->
+            <label class="relative flex items-center flex-1 min-w-[160px]">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Venue search</span>
+              <span class="material-symbols-outlined absolute left-gutter-md text-body-md text-on-surface-variant pointer-events-none" aria-hidden="true">location_on</span>
+              <input id="filter-venue" type="search" placeholder="Venue or city..." class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] pl-9 pr-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Category Dropdown -->
+            <label class="relative flex items-center w-full sm:w-40 shrink-0">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Category</span>
+              <select id="filter-category" aria-label="Category" class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm text-body-sm text-on-surface focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+                <option value="all">All Categories</option>
+                <option value="Concert">Concert</option>
+                <option value="Conference">Conference</option>
+                <option value="Sports">Sports</option>
+                <option value="Theatre">Theatre</option>
+              </select>
+            </label>
+
+            <!-- Min / Max Price Inputs -->
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <label class="relative flex items-center w-24">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Minimum price</span>
+                <input id="filter-min-price" type="number" min="0" placeholder="Min $" class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm text-body-sm text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+              </label>
+              <span class="text-on-surface-variant text-body-sm" aria-hidden="true">–</span>
+              <label class="relative flex items-center w-24">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Maximum price</span>
+                <input id="filter-max-price" type="number" min="0" placeholder="Max $" class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm text-body-sm text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+              </label>
+            </div>
+
+            <!-- Date Range Picker -->
+            <label class="relative flex items-center w-full sm:w-48 shrink-0">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Date range</span>
+              <span class="material-symbols-outlined absolute left-gutter-md text-body-md text-on-surface-variant pointer-events-none" aria-hidden="true">calendar_today</span>
+              <input id="filter-date" type="text" value="Oct 15 – Dec 20, 2026" aria-label="Date range" class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] pl-9 pr-gutter-md py-gutter-sm text-body-sm text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Reset Link -->
+            <button id="filter-reset" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center rounded bg-surface-container border border-outline-variant/40 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-md">Reset</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Responsive 3-Column Event Card Grid -->
+      <section aria-label="Event listings">
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+          <!-- Card 1: Concert (Warm low seats, $1,498.50) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Ryuichi Sakamoto Tribute: Strings &amp; Synth" data-venue="Walt Disney Concert Hall, Los Angeles" data-category="Concert" data-price="1498.50" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOSqauM2-jkNB94_Q4EQUfMXsNpbCRK8TJWebgbWKGXJJ2BpVANXz6VPqhfAKLbM8YjsQ88IBEJ1Khyf3vLAvBo88XlrkDBnHbfuzjVcoK3D4o1e0QtrErbvijedRj8HHSIPLz7WxOYhvBZO5HUJV4oSQs-sfyFVzDe5J3d2Pb0Nq6e51I2XJ_mvZUyuNPW2DwdMD-PeHI9UWd474iV4xv_Wm1lUvxrPTO8P0qq9jIvggrZb4njr8q5g" alt="Concert hall stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-concert" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md">
+                    <span data-design-text-token="label-md">Concert</span>
+                  </span>
+                  <span data-component-id="badge-status-warm" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">12 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Ryuichi Sakamoto Tribute: Strings &amp; Synth</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Walt Disney Concert Hall, Los Angeles</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Sat, Oct 24 · 8:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$1,498.50</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2: Conference (Neutral seats, $680.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Systems &amp; Craft: Annual Design Engineering Summit" data-venue="SFMOMA Phyllis Wattis Theater, San Francisco" data-category="Conference" data-price="680.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5p-2MvHuBjuymr_vCLqTucSWi0uTMpv1bo9qdssYfhjH82UPnv7XnjrDiQEGrgbYYkWgqEkG4QGUlzT30m_md2cSbvUzUkOZGJ-G6rGnBfal59Ot2Ctn4bhSKnN5QygqdqYoGJ-3ozoxymyxdiJW7e6_CqGmbqpufnFi5Rh2cPMJfqQd49WpySiCEhhKdaZpw60vvRakP5NLJNfCyeeBu4ED2RYl7vPDDSqMQ2yFsD1u91vS5ie2eGTYQ4BA" alt="Modern conference auditorium" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-conference" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-conference px-gutter-md py-gutter-xs text-on-category-conference font-label text-label-md">
+                    <span data-design-text-token="label-md">Conference</span>
+                  </span>
+                  <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">48 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Systems &amp; Craft: Annual Design Engineering Summit</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">SFMOMA Phyllis Wattis Theater, San Francisco</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Thu, Nov 5 · 9:30 AM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$680.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3: Theatre (Sold out, $240.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="The Glass Menagerie — Revival Staging" data-venue="Barbican Theatre, London" data-category="Theatre" data-price="240.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZx4nXUuzp-PbTBTMrs4-P58wVYMcH2aDNE3dVCzeLItKv9gb7dJYthB1jQwCfP15d7ghmU6A7tqomh1LSXeeL33iAuEKIzYJ920ttg0OYGFVvDCtMvkCioTz2EBHtt7_rRR6-wwmvXHNKJmbioZcvTu8EgjjGySXE51DPJgplD-NeOEru-RKa3SnMrmOaoM6vnbVfXQ9rf9sNCwPDrUbtT81AmJV_3iYyoGSL4U2Ff91eQ6YhvUqC-II" alt="Classic theatre stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-theatre" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-theatre px-gutter-md py-gutter-xs text-on-category-theatre font-label text-label-md">
+                    <span data-design-text-token="label-md">Theatre</span>
+                  </span>
+                  <span data-component-id="badge-status-muted" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-muted px-gutter-md py-gutter-xs text-on-status-muted font-label text-label-md">
+                    <span data-design-text-token="label-md">Sold out</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">The Glass Menagerie — Revival Staging</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Barbican Theatre, London</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Fri, Nov 13 · 7:30 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-variant tabular-nums" data-design-text-token="title-lg">$240.00</span>
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center rounded bg-disabled-surface px-gutter-lg py-gutter-sm text-on-disabled-surface font-label text-label-lg cursor-not-allowed border border-outline-variant">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4: Sports (Neutral seats, $385.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="ATP Indoor Masters: Quarterfinal Session" data-venue="Accor Arena, Paris" data-category="Sports" data-price="385.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIGqMq2xRR8UgPFM8qjqdEyHnStBjzVwR6Wq2gKFGCPsraotrql3M5SnFnI94V5TuGSEpRX9Vjh52bbZHRQtjfbZKCGuE27-ffdNRjA0n5IcnJ6fO2JlzPQbR52sHynKBcmlJ3TCerZCCxlauOXOWrhtoMbEefHTdCiMwTHYzCSTi8hdEt7AfzVXaZCZWM9Va0i9U6fSaZY9cMRkgOmV29jGgbXnQCCBn6Lcp21Hpg9GHL2_WogubC" alt="Indoor sports arena" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-sports" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-sports px-gutter-md py-gutter-xs text-on-category-sports font-label text-label-md">
+                    <span data-design-text-token="label-md">Sports</span>
+                  </span>
+                  <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">86 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">ATP Indoor Masters: Quarterfinal Session</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Accor Arena, Paris</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Fri, Nov 20 · 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$385.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5: Concert (Warm low seats, $165.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Khruangbin — A La Sala Acoustic Evening" data-venue="Beacon Theatre, New York" data-category="Concert" data-price="165.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOSqauM2-jkNB94_Q4EQUfMXsNpbCRK8TJWebgbWKGXJJ2BpVANXz6VPqhfAKLbM8YjsQ88IBEJ1Khyf3vLAvBo88XlrkDBnHbfuzjVcoK3D4o1e0QtrErbvijedRj8HHSIPLz7WxOYhvBZO5HUJV4oSQs-sfyFVzDe5J3d2Pb0Nq6e51I2XJ_mvZUyuNPW2DwdMD-PeHI9UWd474iV4xv_Wm1lUvxrPTO8P0qq9jIvggrZb4njr8q5g" alt="Concert hall stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-concert" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md">
+                    <span data-design-text-token="label-md">Concert</span>
+                  </span>
+                  <span data-component-id="badge-status-warm" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">5 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Khruangbin — A La Sala Acoustic Evening</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Beacon Theatre, New York</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Tue, Nov 24 · 8:30 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$165.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 6: Conference (Neutral seats, $495.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Distributed Ledger &amp; Infrastructure Forum" data-venue="Marina Bay Sands Expo, Singapore" data-category="Conference" data-price="495.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5p-2MvHuBjuymr_vCLqTucSWi0uTMpv1bo9qdssYfhjH82UPnv7XnjrDiQEGrgbYYkWgqEkG4QGUlzT30m_md2cSbvUzUkOZGJ-G6rGnBfal59Ot2Ctn4bhSKnN5QygqdqYoGJ-3ozoxymyxdiJW7e6_CqGmbqpufnFi5Rh2cPMJfqQd49WpySiCEhhKdaZpw60vvRakP5NLJNfCyeeBu4ED2RYl7vPDDSqMQ2yFsD1u91vS5ie2eGTYQ4BA" alt="Modern conference auditorium" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-conference" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-conference px-gutter-md py-gutter-xs text-on-category-conference font-label text-label-md">
+                    <span data-design-text-token="label-md">Conference</span>
+                  </span>
+                  <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">114 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Distributed Ledger &amp; Infrastructure Forum</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Marina Bay Sands Expo, Singapore</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Wed, Dec 2 · 9:00 AM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$495.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 7: Theatre (Neutral seats, $190.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Waiting for Godot — Studio Ensemble" data-venue="Steppenwolf Upstairs Theatre, Chicago" data-category="Theatre" data-price="190.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZx4nXUuzp-PbTBTMrs4-P58wVYMcH2aDNE3dVCzeLItKv9gb7dJYthB1jQwCfP15d7ghmU6A7tqomh1LSXeeL33iAuEKIzYJ920ttg0OYGFVvDCtMvkCioTz2EBHtt7_rRR6-wwmvXHNKJmbioZcvTu8EgjjGySXE51DPJgplD-NeOEru-RKa3SnMrmOaoM6vnbVfXQ9rf9sNCwPDrUbtT81AmJV_3iYyoGSL4U2Ff91eQ6YhvUqC-II" alt="Classic theatre stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-theatre" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-theatre px-gutter-md py-gutter-xs text-on-category-theatre font-label text-label-md">
+                    <span data-design-text-token="label-md">Theatre</span>
+                  </span>
+                  <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">34 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Waiting for Godot — Studio Ensemble</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Steppenwolf Upstairs Theatre, Chicago</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Sat, Dec 5 · 7:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$190.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 8: Sports (Warm low seats, $520.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Formula E Tokyo E-Prix: Paddock Club" data-venue="Tokyo Big Sight Street Circuit, Tokyo" data-category="Sports" data-price="520.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIGqMq2xRR8UgPFM8qjqdEyHnStBjzVwR6Wq2gKFGCPsraotrql3M5SnFnI94V5TuGSEpRX9Vjh52bbZHRQtjfbZKCGuE27-ffdNRjA0n5IcnJ6fO2JlzPQbR52sHynKBcmlJ3TCerZCCxlauOXOWrhtoMbEefHTdCiMwTHYzCSTi8hdEt7AfzVXaZCZWM9Va0i9U6fSaZY9cMRkgOmV29jGgbXnQCCBn6Lcp21Hpg9GHL2_WogubC" alt="Indoor sports arena" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-sports" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-sports px-gutter-md py-gutter-xs text-on-category-sports font-label text-label-md">
+                    <span data-design-text-token="label-md">Sports</span>
+                  </span>
+                  <span data-component-id="badge-status-warm" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">8 seats left</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Formula E Tokyo E-Prix: Paddock Club</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Tokyo Big Sight Street Circuit, Tokyo</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Sat, Dec 12 · 2:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-container tabular-nums" data-design-text-token="title-lg">$520.00</span>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center rounded bg-primary/15 border border-primary/50 px-gutter-lg py-gutter-sm text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/25 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 9: Concert (Sold out, $310.00) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-title="Ólafur Arnalds &amp; Chamber Orchestra" data-venue="Elbphilharmonie Grosser Saal, Hamburg" data-category="Concert" data-price="310.00" class="event-card flex flex-col h-full overflow-hidden rounded-md bg-surface-container border border-outline-variant transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="relative h-40 w-full overflow-hidden bg-surface-container shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOSqauM2-jkNB94_Q4EQUfMXsNpbCRK8TJWebgbWKGXJJ2BpVANXz6VPqhfAKLbM8YjsQ88IBEJ1Khyf3vLAvBo88XlrkDBnHbfuzjVcoK3D4o1e0QtrErbvijedRj8HHSIPLz7WxOYhvBZO5HUJV4oSQs-sfyFVzDe5J3d2Pb0Nq6e51I2XJ_mvZUyuNPW2DwdMD-PeHI9UWd474iV4xv_Wm1lUvxrPTO8P0qq9jIvggrZb4njr8q5g" alt="Concert hall stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent" aria-hidden="true"></div>
+            </div>
+            <div class="relative z-10 flex flex-col justify-between flex-1 px-gutter-xl pb-gutter-xl pt-gutter-sm -mt-3">
+              <div>
+                <header class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+                  <span data-component-id="badge-concert" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md">
+                    <span data-design-text-token="label-md">Concert</span>
+                  </span>
+                  <span data-component-id="badge-status-muted" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-status-muted px-gutter-md py-gutter-xs text-on-status-muted font-label text-label-md">
+                    <span data-design-text-token="label-md">Sold out</span>
+                  </span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                  <h2 class="font-title text-title-lg text-on-surface-container line-clamp-2 text-balance" data-design-text-token="title-lg">Ólafur Arnalds &amp; Chamber Orchestra</h2>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-sm">Elbphilharmonie Grosser Saal, Hamburg</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-xs text-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">calendar_today</span>
+                    <span data-design-text-token="body-sm">Fri, Dec 18 · 8:00 PM</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+                <span class="font-title text-title-lg text-on-surface-variant tabular-nums" data-design-text-token="title-lg">$310.00</span>
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center rounded bg-disabled-surface px-gutter-lg py-gutter-sm text-on-disabled-surface font-label text-label-lg cursor-not-allowed border border-outline-variant">
+                  <span data-design-text-token="label-lg">Book Tickets</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty State (shown when filters match 0 events) -->
+        <div id="empty-state" hidden class="rounded-md bg-surface-container border border-outline-variant p-section text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">event_busy</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No matching events</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Adjust your search keywords, price range, or category filter to see upcoming events.</p>
+          </div>
+          <button id="empty-reset" type="button" class="inline-flex items-center justify-center rounded bg-surface-elevated border border-outline-variant px-gutter-lg py-gutter-sm text-on-surface font-label text-label-md hover:border-outline transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Reset filters</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const userMenuBtn = document.getElementById('user-menu-button');
+      const userMenuDropdown = document.getElementById('user-menu-dropdown');
+
+      if (userMenuBtn && userMenuDropdown) {
+        userMenuBtn.addEventListener('click', function () {
+          const isHidden = userMenuDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            userMenuDropdown.removeAttribute('hidden');
+            userMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            userMenuDropdown.setAttribute('hidden', '');
+            userMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!userMenuBtn.contains(e.target) && !userMenuDropdown.contains(e.target)) {
+            userMenuDropdown.setAttribute('hidden', '');
+            userMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const keywordInput = document.getElementById('filter-keyword');
+      const venueInput = document.getElementById('filter-venue');
+      const categorySelect = document.getElementById('filter-category');
+      const minPriceInput = document.getElementById('filter-min-price');
+      const maxPriceInput = document.getElementById('filter-max-price');
+      const dateInput = document.getElementById('filter-date');
+      const resetBtn = document.getElementById('filter-reset');
+      const emptyResetBtn = document.getElementById('empty-reset');
+      const cards = Array.from(document.querySelectorAll('.event-card'));
+      const resultsCount = document.getElementById('results-count');
+      const emptyState = document.getElementById('empty-state');
+      const eventsGrid = document.getElementById('events-grid');
+
+      function applyFilters() {
+        const keyword = (keywordInput.value || '').trim().toLowerCase();
+        const venue = (venueInput.value || '').trim().toLowerCase();
+        const category = categorySelect.value;
+        const minPrice = minPriceInput.value !== '' ? parseFloat(minPriceInput.value) : null;
+        const maxPrice = maxPriceInput.value !== '' ? parseFloat(maxPriceInput.value) : null;
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const title = (card.dataset.title || '').toLowerCase();
+          const cardVenue = (card.dataset.venue || '').toLowerCase();
+          const cardCategory = card.dataset.category || '';
+          const price = parseFloat(card.dataset.price || '0');
+
+          const matchesKeyword = !keyword || title.includes(keyword) || cardVenue.includes(keyword);
+          const matchesVenue = !venue || cardVenue.includes(venue);
+          const matchesCategory = category === 'all' || cardCategory === category;
+          const matchesMin = minPrice === null || price >= minPrice;
+          const matchesMax = maxPrice === null || price <= maxPrice;
+
+          const visible = matchesKeyword && matchesVenue && matchesCategory && matchesMin && matchesMax;
+          if (visible) {
+            card.removeAttribute('hidden');
+            visibleCount++;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        resultsCount.textContent = 'Showing ' + visibleCount + (visibleCount === 1 ? ' event' : ' events');
+        if (visibleCount === 0) {
+          eventsGrid.setAttribute('hidden', '');
+          emptyState.removeAttribute('hidden');
+        } else {
+          eventsGrid.removeAttribute('hidden');
+          emptyState.setAttribute('hidden', '');
+        }
+      }
+
+      function resetFilters() {
+        keywordInput.value = '';
+        venueInput.value = '';
+        categorySelect.value = 'all';
+        minPriceInput.value = '';
+        maxPriceInput.value = '';
+        dateInput.value = 'Oct 15 – Dec 20, 2026';
+        applyFilters();
+      }
+
+      [keywordInput, venueInput, minPriceInput, maxPriceInput].forEach(function (el) {
+        el.addEventListener('input', applyFilters);
+      });
+      categorySelect.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', resetFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+    })();
+  </script>
+
+
+</body></html>

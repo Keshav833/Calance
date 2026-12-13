@@ -5,6 +5,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import EventsPage from "./EventsPage";
 import * as eventsApi from "../api/events";
 
+const navigate = vi.fn();
+
+vi.mock("react-router-dom", async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, useNavigate: () => navigate };
+});
+
 vi.mock("../api/events", () => ({
   listEvents: vi.fn(),
   searchEvents: vi.fn(),
@@ -23,25 +30,19 @@ const ev = {
 };
 
 describe("EventsPage booking", () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it("updates the seat count after a successful booking", async () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
     eventsApi.listEvents.mockResolvedValue([ev]);
-    eventsApi.bookEvent.mockResolvedValue({
-      id: 9,
-      tickets: 1,
-      total_price: "100.00",
-      status: "confirmed",
-    });
+  });
+
+  it("navigates to the event detail page when Book Tickets is clicked", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
         <EventsPage />
       </MemoryRouter>
     );
-    await user.click(await screen.findByRole("button", { name: /book/i }));
-    await user.click(await screen.findByRole("button", { name: /confirm/i }));
-    expect(await screen.findByText(/9 seats left/)).toBeInTheDocument();
-    expect(eventsApi.bookEvent).toHaveBeenCalledWith(1, 1);
+    await user.click(await screen.findByRole("button", { name: /book tickets/i }));
+    expect(navigate).toHaveBeenCalledWith("/events/1");
   });
 });

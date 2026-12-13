@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Management — Cadence Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0E1015',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'surface-container': '#161922',
+        'on-surface-container': '#F3F4F6',
+        'surface-elevated': '#1C202B',
+        'on-surface-elevated': '#F3F4F6',
+        'outline': '#323846',
+        'outline-variant': '#262B36',
+        'primary': '#E86F3A',
+        'on-primary': '#0E1015',
+        'primary-hover': '#F07D4B',
+        'on-primary-hover': '#0E1015',
+        'disabled-surface': '#1E222D',
+        'on-disabled-surface': '#8B93A1',
+        'category-concert': '#1E2238',
+        'on-category-concert': '#A5B4FC',
+        'category-conference': '#132A24',
+        'on-category-conference': '#6EE7B7',
+        'category-sports': '#122636',
+        'on-category-sports': '#7DD3FC',
+        'category-theatre': '#2A1B33',
+        'on-category-theatre': '#D8B4FE',
+        'status-warm': '#2A1D17',
+        'on-status-warm': '#FDBA8C',
+        'status-neutral': '#1C202B',
+        'on-status-neutral': '#D1D5DB',
+        'status-muted': '#1A1D26',
+        'on-status-muted': '#9CA3AF',
+        'error-surface': '#291619',
+        'on-error-surface': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Sticky 64px) -->
+    <header class="sticky top-0 z-30 h-header-height border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto h-full px-gutter-lg md:px-gutter-2xl flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Mark & Primary Nav -->
+        <div class="flex items-center gap-gutter-2xl">
+          <a href="../events-discovery/EventsDiscovery.html" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#161922" stroke="#262B36" stroke-width="1.5"></rect>
+              <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="#E86F3A" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="8" cy="15" r="1.5" fill="#F3F4F6"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Cadence</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-gutter-xl">
+            <a href="../events-discovery/EventsDiscovery.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explore Events</span>
+            </a>
+            <a href="../my-bookings/MyBookings.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">My Bookings</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right: Active Admin Badge Link & User Avatar/Logout Menu -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#admin" aria-current="page" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-elevated border border-primary/60 px-gutter-md py-gutter-xs text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-md">Admin</span>
+          </a>
+
+          <div class="relative" id="user-menu-container">
+            <button id="user-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Maya Kapoor" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-container border border-outline-variant pl-gutter-xs pr-gutter-md py-gutter-xs text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-elevated border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">MK</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Maya</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="user-menu-dropdown" role="menu" aria-labelledby="user-menu-button" hidden class="absolute right-0 mt-gutter-sm w-56 rounded-md bg-surface-container border border-outline-variant p-gutter-sm z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-variant mb-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maya Kapoor</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">maya.kapoor@cadence.io</p>
+              </div>
+              <a href="../my-bookings/MyBookings.html" role="menuitem" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-sm">My Bookings</span>
+              </a>
+              <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-sm">Log out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-gutter-2xl py-section flex flex-col gap-gutter-2xl">
+
+      <!-- Top Header -->
+      <section aria-labelledby="page-title" class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Event Management</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Monitor inventory, adjust seat allocations, and publish upcoming listings.</p>
+        </div>
+
+        <button id="create-event-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary px-gutter-lg py-gutter-sm text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Create Event</span>
+        </button>
+      </section>
+
+      <!-- 3-Column KPI Stat Strip -->
+      <section aria-label="Inventory summary metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl">
+        <div class="rounded-md bg-surface-container border border-outline-variant/60 shadow-[6px_6px_14px_#07080B,-5px_-5px_12px_#1E222E] p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Events</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">event</span>
+          </div>
+          <span class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">24</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant/60 shadow-[6px_6px_14px_#07080B,-5px_-5px_12px_#1E222E] p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Seats Available</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">event_seat</span>
+          </div>
+          <span id="kpi-total-seats" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">1,420</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant/60 shadow-[6px_6px_14px_#07080B,-5px_-5px_12px_#1E222E] p-gutter-xl flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sold Out Events</span>
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-status-warm px-gutter-sm py-gutter-xs text-on-status-warm font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">At capacity</span>
+            </span>
+          </div>
+          <span id="kpi-sold-out" class="font-display text-display-lg-mobile md:text-display-lg text-on-status-warm tabular-nums" data-design-text-token="display-lg">3</span>
+        </div>
+      </section>
+
+      <!-- Events Data Table Container -->
+      <section aria-label="Events inventory table" class="rounded-md bg-surface-container border border-outline-variant/60 shadow-[6px_6px_14px_#07080B,-5px_-5px_12px_#1E222E] overflow-hidden flex flex-col">
+        <!-- Table Toolbar: Quick Search at Top-Left -->
+        <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <label class="relative flex items-center w-full sm:w-80">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search events table</span>
+            <span class="material-symbols-outlined absolute left-gutter-md text-body-md text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="table-search" type="search" placeholder="Filter by code, event, or venue..." class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] pl-9 pr-gutter-md py-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+          </label>
+          <span id="table-count" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 6 of 24 events</span>
+        </div>
+
+        <!-- Structured Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-elevated/50">
+                <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Code</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Event Name &amp; Venue</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Category</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Date &amp; Time</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Price</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Seats Left</th>
+                <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-md text-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-md">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant" id="events-table-body">
+
+              <!-- Row 1 -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-204" data-title="Ryuichi Sakamoto Tribute: Strings &amp; Synth" data-venue="Walt Disney Concert Hall, Los Angeles" data-seats="12">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-204</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">Ryuichi Sakamoto Tribute: Strings &amp; Synth</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Walt Disney Concert Hall, Los Angeles</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md" data-design-text-token="label-md">Concert</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Oct 24, 2026 · 8:00 PM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$1,498.50</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums" data-design-text-token="label-md">12</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-204" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-189" data-title="Systems &amp; Craft: Annual Design Engineering Summit" data-venue="SFMOMA Phyllis Wattis Theater, San Francisco" data-seats="48">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-189</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">Systems &amp; Craft: Annual Design Engineering Summit</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SFMOMA Phyllis Wattis Theater, San Francisco</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-conference px-gutter-md py-gutter-xs text-on-category-conference font-label text-label-md" data-design-text-token="label-md">Conference</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Nov 5, 2026 · 9:30 AM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$680.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums" data-design-text-token="label-md">48</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-189" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3 (Sold Out) -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-112" data-title="The Glass Menagerie — Revival Staging" data-venue="Barbican Theatre, London" data-seats="0">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-112</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">The Glass Menagerie — Revival Staging</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Barbican Theatre, London</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-theatre px-gutter-md py-gutter-xs text-on-category-theatre font-label text-label-md" data-design-text-token="label-md">Theatre</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Nov 13, 2026 · 7:30 PM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$195.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-muted px-gutter-md py-gutter-xs text-on-status-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">Sold out</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-112" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-312" data-title="NBA Cup West: Lakers vs. Warriors" data-venue="Crypto.com Arena, Los Angeles" data-seats="94">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-312</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">NBA Cup West: Lakers vs. Warriors</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crypto.com Arena, Los Angeles</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-sports px-gutter-md py-gutter-xs text-on-category-sports font-label text-label-md" data-design-text-token="label-md">Sports</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Nov 19, 2026 · 7:00 PM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$345.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums" data-design-text-token="label-md">94</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-312" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-408" data-title="Nils Frahm — Music For Piano &amp; Tape" data-venue="Elbphilharmonie, Hamburg" data-seats="7">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-408</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">Nils Frahm — Music For Piano &amp; Tape</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Elbphilharmonie, Hamburg</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md" data-design-text-token="label-md">Concert</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 2, 2026 · 8:30 PM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$220.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums" data-design-text-token="label-md">7</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-408" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr class="event-row hover:bg-surface-elevated/40 transition-colors duration-state-change ease-state-change" data-code="EVT-519" data-title="Distributed Systems Colloquium 2026" data-venue="Lincoln Center Alice Tully Hall, New York" data-seats="164">
+                <td class="px-gutter-xl py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EVT-519</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <a href="../event-detail/EventDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="title-md">Distributed Systems Colloquium 2026</a>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lincoln Center Alice Tully Hall, New York</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="inline-flex items-center rounded-full bg-category-conference px-gutter-md py-gutter-xs text-on-category-conference font-label text-label-md" data-design-text-token="label-md">Conference</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg whitespace-nowrap">
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 11, 2026 · 10:00 AM</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$540.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap">
+                  <span class="seats-badge inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums" data-design-text-token="label-md">164</span>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-gutter-xs">
+                    <button type="button" class="add-seats-btn inline-flex items-center gap-gutter-xs rounded bg-surface-elevated border border-outline-variant/50 shadow-[3px_3px_6px_#08090D,-2px_-2px_5px_#1E222E] px-gutter-sm py-gutter-xs text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-md">Seats</span>
+                    </button>
+                    <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-transparent border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface hover:border-outline font-label text-label-md transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Edit</span>
+                    </button>
+                    <button type="button" aria-label="Delete EVT-519" class="delete-row-btn inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface/80 hover:text-on-error-surface hover:bg-error-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add Seats Modal -->
+    <div id="add-seats-modal" role="dialog" aria-modal="true" aria-labelledby="add-seats-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-surface/80 p-gutter-lg">
+      <form id="add-seats-form" class="w-full max-w-sm rounded-md bg-surface-container border border-outline p-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="add-seats-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add Seats</h2>
+            <span id="add-seats-event-meta" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">EVT-204</span>
+          </div>
+          <button id="add-seats-close" type="button" aria-label="Close Add Seats modal" class="inline-flex items-center justify-center rounded p-gutter-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Additional seats to release</span>
+          <input id="add-seats-input" type="number" min="1" max="500" value="25" required class="w-full rounded bg-surface border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="add-seats-cancel" type="button" class="inline-flex items-center justify-center rounded bg-surface-elevated border border-outline-variant px-gutter-lg py-gutter-sm text-on-surface hover:border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center rounded bg-primary px-gutter-lg py-gutter-sm text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Add Seats</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // User menu dropdown
+      const menuBtn = document.getElementById('user-menu-button');
+      const menuDropdown = document.getElementById('user-menu-dropdown');
+      const menuContainer = document.getElementById('user-menu-container');
+
+      menuBtn.addEventListener('click', function () {
+        const isOpen = !menuDropdown.hasAttribute('hidden');
+        if (isOpen) {
+          menuDropdown.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          menuDropdown.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!menuContainer.contains(e.target)) {
+          menuDropdown.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Quick table search
+      const searchInput = document.getElementById('table-search');
+      const rows = document.querySelectorAll('.event-row');
+      const tableCount = document.getElementById('table-count');
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(function (row) {
+          if (row.getAttribute('data-deleted') === 'true') return;
+          const haystack = (
+            row.getAttribute('data-code') + ' ' +
+            row.getAttribute('data-title') + ' ' +
+            row.getAttribute('data-venue')
+          ).toLowerCase();
+          if (!q || haystack.includes(q)) {
+            row.removeAttribute('hidden');
+            visible++;
+          } else {
+            row.setAttribute('hidden', '');
+          }
+        });
+        tableCount.textContent = 'Showing ' + visible + ' of 24 events';
+      });
+
+      // Add Seats modal
+      const modal = document.getElementById('add-seats-modal');
+      const modalForm = document.getElementById('add-seats-form');
+      const modalMeta = document.getElementById('add-seats-event-meta');
+      const modalInput = document.getElementById('add-seats-input');
+      const modalClose = document.getElementById('add-seats-close');
+      const modalCancel = document.getElementById('add-seats-cancel');
+      const kpiTotalSeats = document.getElementById('kpi-total-seats');
+      let totalSeats = 1420;
+      let activeRow = null;
+
+      function closeSeatsModal() {
+        modal.setAttribute('hidden', '');
+        activeRow = null;
+      }
+
+      document.querySelectorAll('.add-seats-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRow = btn.closest('.event-row');
+          if (!activeRow) return;
+          modalMeta.textContent = activeRow.getAttribute('data-code') + ' · ' + activeRow.getAttribute('data-title');
+          modalInput.value = '25';
+          modal.removeAttribute('hidden');
+          modalInput.focus();
+        });
+      });
+
+      modalClose.addEventListener('click', closeSeatsModal);
+      modalCancel.addEventListener('click', closeSeatsModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeSeatsModal();
+      });
+
+      modalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!activeRow) return;
+        const delta = parseInt(modalInput.value, 10);
+        if (isNaN(delta) || delta < 1) return;
+
+        const current = parseInt(activeRow.getAttribute('data-seats'), 10) || 0;
+        const next = current + delta;
+        activeRow.setAttribute('data-seats', String(next));
+
+        const badge = activeRow.querySelector('.seats-badge');
+        if (badge) {
+          badge.textContent = String(next);
+          badge.className = next <= 15
+            ? 'seats-badge inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums'
+            : 'seats-badge inline-flex items-center rounded-full bg-status-neutral px-gutter-md py-gutter-xs text-on-status-neutral font-label text-label-md tabular-nums';
+        }
+
+        totalSeats += delta;
+        kpiTotalSeats.textContent = totalSeats.toLocaleString('en-US');
+        closeSeatsModal();
+      });
+    })();
+  </script>
+
+
+</body></html>

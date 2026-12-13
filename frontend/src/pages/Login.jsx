@@ -2,9 +2,17 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { normalizeApiError } from "../api/errors";
+import { Button, Input, PasswordInput } from "../components/ui";
 
-const inputClass =
-  "mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+const labelClass = "font-label text-label-lg text-on-surface";
+const errorText = "font-body text-body-sm text-on-error-surface";
+
+const LOGO_URL =
+  "https://user73965.na.imgto.link/public/20261213/6feeff553b11ec65b7c61681-vibrant-ticket-c-logo.avif";
+
+const BrandMark = () => (
+  <img src={LOGO_URL} alt="" width="28" height="28" className="shrink-0 rounded" />
+);
 
 export default function Login() {
   const { login } = useAuth();
@@ -44,48 +52,55 @@ export default function Login() {
   };
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-16">
-      <h1 className="text-2xl font-bold text-gray-900">Log in</h1>
-      <p className="mt-1 text-sm text-gray-600">Welcome back to TicketBook.</p>
-
-      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        {formError && (
-          <div role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-            {formError}
-          </div>
-        )}
-
-        <div>
-          <label htmlFor="username" className="block text-sm font-medium text-gray-700">
-            Username
-          </label>
-          <input id="username" name="username" autoComplete="username" value={form.username} onChange={set("username")} className={inputClass} />
-          {fieldErrors.username && <p className="mt-1 text-sm text-red-600">{fieldErrors.username[0]}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-            Password
-          </label>
-          <input id="password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={set("password")} className={inputClass} />
-          {fieldErrors.password && <p className="mt-1 text-sm text-red-600">{fieldErrors.password[0]}</p>}
-        </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? "Logging in…" : "Log in"}
-        </button>
-      </form>
-
-      <p className="mt-4 text-center text-sm text-gray-600">
-        No account?{" "}
-        <Link to="/register" className="font-medium text-indigo-700 hover:underline">
-          Register
+    <div className="auth-bg relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-surface px-gutter-lg py-section">
+      <main className="relative z-10 flex w-full max-w-md flex-col gap-gutter-2xl">
+        <Link to="/" className="inline-flex items-center gap-gutter-sm self-center rounded text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <BrandMark />
+          <span className="font-headline text-headline-md tracking-tight text-on-surface">Cadence</span>
         </Link>
-      </p>
+
+        <section className="neu-lg flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface p-section dark:bg-surface-container">
+          <div className="flex flex-col gap-gutter-xs">
+            <h1 className="font-headline text-headline-lg text-on-surface">Welcome back</h1>
+            <p className="font-body text-body-md text-on-surface-variant">Sign in to manage your tickets and bookings.</p>
+          </div>
+
+          {formError && (
+            <div role="alert" className="flex items-center gap-gutter-sm rounded border border-on-error-surface bg-error-surface px-gutter-md py-gutter-sm text-on-error-surface">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M12 8v5M12 16h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <span className="font-body text-body-sm">{formError}</span>
+            </div>
+          )}
+
+          <form onSubmit={onSubmit} className="flex flex-col gap-gutter-lg" noValidate>
+            <div className="flex flex-col gap-gutter-sm">
+              <label htmlFor="username" className={labelClass}>Username</label>
+              <Input id="username" name="username" autoComplete="username" value={form.username} onChange={set("username")} placeholder="Enter your username" />
+              {fieldErrors.username && <p className={errorText}>{fieldErrors.username[0]}</p>}
+            </div>
+
+            <div className="flex flex-col gap-gutter-sm">
+              <label htmlFor="password" className={labelClass}>Password</label>
+              <PasswordInput id="password" name="password" autoComplete="current-password" value={form.password} onChange={set("password")} placeholder="Enter your password" />
+              {fieldErrors.password && <p className={errorText}>{fieldErrors.password[0]}</p>}
+            </div>
+
+            <Button type="submit" disabled={submitting} className="neu-btn w-full">
+              {submitting ? "Logging in…" : "Log in"}
+            </Button>
+          </form>
+
+          <p className="text-center font-body text-body-sm text-on-surface-variant">
+            Don&apos;t have an account?{" "}
+            <Link to="/register" className="font-label text-label-md text-primary transition-colors hover:text-primary-hover">
+              Create one
+            </Link>
+          </p>
+        </section>
+      </main>
     </div>
   );
 }

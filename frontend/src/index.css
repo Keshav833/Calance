@@ -2,6 +2,117 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-surface: #f8f9fb;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #525866;
+  --color-surface-container: #ffffff;
+  --color-surface-elevated: #f1f3f6;
+  --color-outline: #d0d5dd;
+  --color-outline-variant: #e4e7ec;
+  --color-primary: #b03a0d;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #963009;
+  --color-on-primary-hover: #ffffff;
+  --color-primary-subtle: rgba(176, 58, 13, 0.12);
+  --color-primary-subtle-hover: rgba(176, 58, 13, 0.22);
+  --color-primary-outline: rgba(176, 58, 13, 0.5);
+  --color-disabled-surface: #f1f3f6;
+  --color-on-disabled-surface: #667085;
+  --color-error-surface: #fef2f2;
+  --color-on-error-surface: #b91c1c;
+  --color-category-concert: #eef2ff;
+  --color-on-category-concert: #3730a3;
+  --color-category-conference: #ecfdf5;
+  --color-on-category-conference: #065f46;
+  --color-category-sports: #f0f9ff;
+  --color-on-category-sports: #075985;
+  --color-category-theatre: #faf5ff;
+  --color-on-category-theatre: #6b21a8;
+  --color-status-warm: #fff4ed;
+  --color-on-status-warm: #9a3412;
+  --color-status-neutral: #f1f3f6;
+  --color-on-status-neutral: #344054;
+  --color-status-muted: #f3f4f6;
+  --color-on-status-muted: #4b5563;
+  --neu: 6px 6px 14px #d8dde6, -5px -5px 12px #ffffff;
+  --neu-inset: inset 3px 3px 6px #dce0e8, inset -3px -3px 6px #ffffff;
+  --neu-sm: 3px 3px 6px #d8dde6, -2px -2px 5px #ffffff;
+  --neu-lg: 10px 10px 24px #d8dde6, -6px -6px 16px #ffffff;
+  --neu-btn: 4px 4px 10px #d8dde6, -3px -3px 8px #ffffff;
+}
+
+.dark {
+  --color-surface: #0e1015;
+  --color-on-surface: #f3f4f6;
+  --color-on-surface-variant: #9ca3af;
+  --color-surface-container: #161922;
+  --color-surface-elevated: #1c202b;
+  --color-outline: #323846;
+  --color-outline-variant: #262b36;
+  --color-primary: #e86f3a;
+  --color-on-primary: #0e1015;
+  --color-primary-hover: #f07d4b;
+  --color-on-primary-hover: #0e1015;
+  --color-primary-subtle: rgba(232, 111, 58, 0.15);
+  --color-primary-subtle-hover: rgba(232, 111, 58, 0.25);
+  --color-primary-outline: rgba(232, 111, 58, 0.5);
+  --color-disabled-surface: #1e222d;
+  --color-on-disabled-surface: #8b93a1;
+  --color-error-surface: #291619;
+  --color-on-error-surface: #fca5a5;
+  --color-category-concert: #1e2238;
+  --color-on-category-concert: #a5b4fc;
+  --color-category-conference: #132a24;
+  --color-on-category-conference: #6ee7b7;
+  --color-category-sports: #122636;
+  --color-on-category-sports: #7dd3fc;
+  --color-category-theatre: #2a1b33;
+  --color-on-category-theatre: #d8b4fe;
+  --color-status-warm: #2a1d17;
+  --color-on-status-warm: #fdba8c;
+  --color-status-neutral: #1c202b;
+  --color-on-status-neutral: #d1d5db;
+  --color-status-muted: #1a1d26;
+  --color-on-status-muted: #9ca3af;
+  --neu: 6px 6px 14px #07080b, -5px -5px 12px #1e222e;
+  --neu-inset: inset 3px 3px 6px #08090d, inset -2px -2px 5px #1f2430;
+  --neu-sm: 3px 3px 6px #08090d, -2px -2px 5px #1f2430;
+  --neu-lg: 10px 10px 24px #06070a, -6px -6px 16px #1e222e;
+  --neu-btn: 4px 4px 10px #08090d, -3px -3px 8px #1e222e;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.neu { box-shadow: var(--neu); }
+.neu-inset { box-shadow: var(--neu-inset); }
+.neu-sm { box-shadow: var(--neu-sm); }
+.neu-lg { box-shadow: var(--neu-lg); }
+.neu-btn { box-shadow: var(--neu-btn); }
+
+.auth-bg {
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.dark .auth-bg {
+  background-image:
+    linear-gradient(to right, rgba(243, 244, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 244, 246, 0.03) 1px, transparent 1px);
+}
+.glass-header {
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 body {
-  @apply bg-gray-50 text-gray-900 antialiased;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }

@@ -4,7 +4,7 @@ import { normalizeApiError } from "../api/errors";
 
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 const inputClass =
-  "mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+  "mt-1 block w-full rounded border border-transparent bg-surface px-4 py-2 font-body text-body-md text-on-surface neu-inset transition-colors focus:border-primary focus:outline-none";
 
 const toLocalInput = (iso) => {
   const d = new Date(iso);
@@ -15,7 +15,7 @@ const toLocalInput = (iso) => {
 function Field({ name, label, type = "text", value, onChange, error, options }) {
   return (
     <div>
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
+      <label htmlFor={name} className="font-label text-label-lg text-on-surface">
         {label}
       </label>
       {type === "select" ? (
@@ -27,7 +27,7 @@ function Field({ name, label, type = "text", value, onChange, error, options }) 
       ) : (
         <input id={name} name={name} type={type} value={value} onChange={onChange} className={inputClass} />
       )}
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-1 font-body text-body-sm text-on-error-surface">{error}</p>}
     </div>
   );
 }
@@ -129,14 +129,14 @@ export default function EventForm({ event, onClose, onSaved }) {
         ref={dialogRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6 shadow-xl focus:outline-none"
+        className="neu-lg max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-md border border-outline-variant bg-surface-container p-6 shadow-xl focus:outline-none"
       >
-        <h2 id="event-form-title" className="text-xl font-bold text-gray-900">
+        <h2 id="event-form-title" className="font-headline text-headline-lg text-on-surface">
           {event ? "Edit event" : "Add event"}
         </h2>
         <form onSubmit={onSubmit} className="mt-4 space-y-4">
           {formError && (
-            <div role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{formError}</div>
+            <div role="alert" className="flex items-center gap-2 rounded border border-on-error-surface bg-error-surface px-3 py-2 font-body text-body-sm text-on-error-surface">{formError}</div>
           )}
           <Field {...fp("code", "Code")} />
           <Field {...fp("name", "Name")} />
@@ -146,13 +146,13 @@ export default function EventForm({ event, onClose, onSaved }) {
           <Field {...fp("price", "Price", "number")} />
           <Field {...fp("seats_available", "Seats available", "number")} />
           <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={onClose} className="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <button type="button" onClick={onClose} className="rounded border border-outline-variant px-4 py-2 font-label text-label-lg text-on-surface-variant transition-colors hover:border-outline hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="neu-btn rounded bg-primary px-4 py-2 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Saving…" : "Save event"}
             </button>

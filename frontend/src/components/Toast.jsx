@@ -10,8 +10,8 @@ export default function Toast({ toast, onClose }) {
   if (!toast) return null;
   const styles =
     toast.type === "error"
-      ? "bg-red-600"
-      : "bg-green-600";
+      ? "bg-error-surface text-on-error-surface"
+      : "bg-primary text-on-primary";
   return (
     <div
       role="status"
