@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -54,11 +54,12 @@ describe("AdminPage", () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(await screen.findByRole("button", { name: /add seats/i }));
-    const input = await screen.findByLabelText(/seats to add/i);
-    expect(screen.getByText(/10/)).toBeInTheDocument();
+    const dialog = await screen.findByRole("dialog");
+    const input = within(dialog).getByLabelText(/seats to add/i);
+    expect(within(dialog).getByText(/10/)).toBeInTheDocument();
     await user.type(input, "5");
-    expect(screen.getByText(/15/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /add|confirm/i }));
+    expect(within(dialog).getByText(/15/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: /add seats/i }));
     expect(eventsApi.addSeats).toHaveBeenCalledWith(1, 5);
   });
 
@@ -70,8 +71,9 @@ describe("AdminPage", () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(await screen.findByRole("button", { name: /add seats/i }));
-    await user.type(await screen.findByLabelText(/seats to add/i), "5");
-    await user.click(screen.getByRole("button", { name: /add|confirm/i }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByLabelText(/seats to add/i), "5");
+    await user.click(within(dialog).getByRole("button", { name: /add seats/i }));
     expect(await screen.findByText("Enter a whole number of seats.")).toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
