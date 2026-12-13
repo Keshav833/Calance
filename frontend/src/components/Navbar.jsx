@@ -26,7 +26,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-header-height border-b border-outline-variant bg-surface">
+    <header className="glass-header sticky top-0 z-30 h-header-height border-b border-outline-variant">
       <nav className="mx-auto flex h-full max-w-7xl flex-wrap items-center justify-between gap-gutter-lg px-gutter-lg md:px-gutter-2xl">
         <div className="flex items-center gap-gutter-2xl">
           <Link to="/" className="flex items-center gap-gutter-sm rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">

@@ -32,6 +32,9 @@
   --color-on-status-neutral: #d1d5db;
   --color-status-muted: #1a1d26;
   --color-on-status-muted: #9ca3af;
+  --neu: 6px 6px 14px rgba(166, 180, 200, 0.55), -5px -5px 12px rgba(255, 255, 255, 0.9);
+  --neu-inset: inset 3px 3px 6px rgba(166, 180, 200, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+  --neu-sm: 3px 3px 6px rgba(166, 180, 200, 0.5), -2px -2px 5px rgba(255, 255, 255, 0.85);
 }
 
 .dark {
@@ -50,6 +53,18 @@
   --color-on-disabled-surface: #8b93a1;
   --color-error-surface: #291619;
   --color-on-error-surface: #fca5a5;
+  --neu: 6px 6px 14px #07080b, -5px -5px 12px #1e222e;
+  --neu-inset: inset 3px 3px 6px #08090d, inset -2px -2px 5px #1f2430;
+  --neu-sm: 3px 3px 6px #08090d, -2px -2px 5px #1f2430;
+}
+
+.neu { box-shadow: var(--neu); }
+.neu-inset { box-shadow: var(--neu-inset); }
+.neu-sm { box-shadow: var(--neu-sm); }
+.glass-header {
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 body {

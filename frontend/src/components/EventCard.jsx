@@ -21,52 +21,63 @@ const CATEGORY_ICONS = {
   ),
 };
 
+const PinIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+    <path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+  </svg>
+);
+
 export default function EventCard({ event, onBook }) {
   const soldOut = event.seats_available === 0;
   const started = hasStarted(event.starts_at);
   const disabled = soldOut || started;
   const reason = soldOut ? "Sold out" : started ? "Event already started" : "";
   const catStyle = CATEGORY_STYLES[event.category] ?? "bg-surface-elevated text-on-surface-variant";
+  const seatsStyle = soldOut
+    ? "bg-status-muted text-on-status-muted"
+    : "bg-status-warm text-on-status-warm";
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container transition-colors hover:border-outline">
+    <article className="flex h-full flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container transition-colors hover:border-outline">
       <div className={`flex h-40 w-full items-center justify-center ${catStyle}`} aria-hidden="true">
         <svg width="56" height="56" viewBox="0 0 24 24" className="opacity-80">
           {CATEGORY_ICONS[event.category] ?? CATEGORY_ICONS.concert}
         </svg>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="font-headline text-title-lg text-on-surface">{event.name}</h3>
-        <span
-          className={`shrink-0 rounded-full px-2 py-0.5 font-label text-label-sm capitalize ${
-            CATEGORY_STYLES[event.category] ?? "bg-surface-elevated text-on-surface-variant"
-          }`}
-        >
-          {event.category}
-        </span>
-      </div>
-      <p className="mt-1 font-body text-body-sm text-on-surface-variant">{event.venue}</p>
-      <p className="mt-1 font-body text-body-sm text-on-surface-variant">{formatDateTime(event.starts_at)}</p>
-      <div className="mt-4 flex items-center justify-between">
-        <span className="font-headline text-title-lg text-on-surface">
-          {formatPrice(event.price)}
-        </span>
-        <span className={`font-body text-body-sm ${soldOut ? "text-error" : "text-on-surface-variant"}`}>
-          {seatLabel(event.seats_available)}
-        </span>
-      </div>
-      <button
-        type="button"
-        onClick={() => onBook?.(event)}
-        disabled={disabled}
-        className="mt-4 w-full rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        Book tickets
-      </button>
-      {disabled && (
-        <p className="mt-2 text-center font-body text-label-sm text-on-surface-variant">{reason}</p>
-      )}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span className={`inline-flex items-center rounded-full px-3 py-1 font-label text-label-md capitalize ${catStyle}`}>
+            {event.category}
+          </span>
+          <span className={`inline-flex items-center rounded-full px-3 py-1 font-label text-label-md tabular-nums ${seatsStyle}`}>
+            {seatLabel(event.seats_available)}
+          </span>
+        </div>
+        <h3 className="font-title text-title-lg text-on-surface">{event.name}</h3>
+        <div className="mt-1 flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
+          <PinIcon />
+          <span>{event.venue}</span>
+        </div>
+        <p className="mt-1 font-body text-body-sm text-on-surface-variant">{formatDateTime(event.starts_at)}</p>
+        <div className="mt-auto pt-4">
+          <button
+            type="button"
+            onClick={() => onBook?.(event)}
+            disabled={disabled}
+            className="w-full rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Book tickets
+          </button>
+          <div className="mt-3 flex items-center justify-between">
+            <span className="font-headline text-title-lg text-on-surface">
+              {formatPrice(event.price)}
+            </span>
+            {disabled && (
+              <span className="font-body text-label-sm text-on-surface-variant">{reason}</span>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   );
