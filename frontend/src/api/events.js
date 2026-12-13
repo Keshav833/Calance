@@ -11,3 +11,13 @@ export const searchEvents = (params = {}) => {
 
 export const bookEvent = (id, tickets) =>
   api.post(`/events/${id}/book`, { tickets }).then((r) => r.data);
+
+export const createEvent = (data) => api.post("/events", data).then((r) => r.data);
+
+export const updateEvent = (id, data) =>
+  api.put(`/events/${id}`, data).then((r) => r.data);
+
+export const deleteEvent = (id) => api.delete(`/events/${id}`);
+
+export const addSeats = (id, seats) =>
+  api.post(`/events/${id}/add-seats`, { seats }).then((r) => r.data);
