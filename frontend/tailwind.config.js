@@ -55,12 +55,12 @@ export default {
         "header-height": "64px",
       },
       fontFamily: {
-        display: ["system-ui", "sans-serif"],
-        headline: ["system-ui", "sans-serif"],
-        title: ["system-ui", "sans-serif"],
-        body: ["system-ui", "sans-serif"],
-        label: ["system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        headline: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        title: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        body: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        label: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        mono: ['"Source Code Pro"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
         "display-lg": ["36px", { lineHeight: "44px", letterSpacing: "-0.75px", fontWeight: "700" }],
