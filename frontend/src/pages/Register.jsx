@@ -8,12 +8,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const labelClass = "font-label text-label-lg text-on-surface";
 const errorText = "font-label text-label-md text-on-error-surface";
 
+const LOGO_URL =
+  "https://user73965.na.imgto.link/public/20261213/6feeff553b11ec65b7c61681-vibrant-ticket-c-logo.avif";
+
 const BrandMark = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-    <rect x="2" y="2" width="20" height="20" rx="6" fill="var(--color-surface-container)" stroke="var(--color-outline-variant)" strokeWidth="1.5" />
-    <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" />
-    <circle cx="8" cy="15" r="1.5" fill="var(--color-on-surface)" />
-  </svg>
+  <img src={LOGO_URL} alt="" width="28" height="28" className="shrink-0 rounded" />
 );
 
 function Field({ name, label, type = "text", autoComplete, placeholder, value, onChange, error }) {
