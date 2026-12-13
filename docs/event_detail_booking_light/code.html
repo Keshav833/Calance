@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryuichi Sakamoto Tribute: Strings &amp; Synth (Light) — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#F8F9FB',
+            'on-surface': '#111827',
+            'on-surface-variant': '#525866',
+            'surface-container': '#FFFFFF',
+            'on-surface-container': '#111827',
+            'surface-elevated': '#F1F3F6',
+            'on-surface-elevated': '#111827',
+            'outline': '#D0D5DD',
+            'outline-variant': '#E4E7EC',
+            'primary': '#B03A0D',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#963009',
+            'on-primary-hover': '#FFFFFF',
+            'disabled-surface': '#F1F3F6',
+            'on-disabled-surface': '#667085',
+            'category-concert': '#EEF2FF',
+            'on-category-concert': '#3730A3',
+            'category-conference': '#ECFDF5',
+            'on-category-conference': '#065F46',
+            'category-sports': '#F0F9FF',
+            'on-category-sports': '#075985',
+            'category-theatre': '#FAF5FF',
+            'on-category-theatre': '#6B21A8',
+            'status-warm': '#FFF4ED',
+            'on-status-warm': '#9A3412',
+            'status-neutral': '#F1F3F6',
+            'on-status-neutral': '#344054',
+            'status-muted': '#F3F4F6',
+            'on-status-muted': '#4B5563',
+            'error-surface': '#FEF2F2',
+            'on-error-surface': '#B91C1C',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '20px',
+            'gutter-2xl': '24px',
+            'section': '32px',
+            'header-height': '64px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Sticky 64px, identical shell to Events Discovery) -->
+    <header class="sticky top-0 z-30 h-header-height border-b border-outline-variant bg-surface/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto h-full px-gutter-lg md:px-gutter-2xl flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand Mark & Primary Nav -->
+        <div class="flex items-center gap-gutter-2xl">
+          <a href="#top" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"></rect>
+              <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="#B03A0D" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="8" cy="15" r="1.5" fill="#111827"></circle>
+            </svg>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">Cadence</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-gutter-xl">
+            <a href="#explore" aria-current="page" class="relative py-gutter-xs font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explore Events</span>
+              <span class="absolute left-0 right-0 -bottom-1 h-0.5 bg-primary rounded-full" aria-hidden="true"></span>
+            </a>
+            <a href="#bookings" class="py-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">My Bookings</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Right: Admin Badge Link & User Avatar/Logout Menu -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#admin" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container border border-outline-variant px-gutter-md py-gutter-xs text-on-surface-variant font-label text-label-md hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield_person</span>
+            <span data-design-text-token="label-md">Admin</span>
+          </a>
+
+          <div class="relative" id="user-menu-container">
+            <button id="user-menu-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Maya Kapoor" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-container border border-outline-variant pl-gutter-xs pr-gutter-md py-gutter-xs text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-elevated border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">MK</span>
+              <span class="hidden md:inline font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Maya</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="user-menu-dropdown" role="menu" aria-labelledby="user-menu-button" hidden class="absolute right-0 mt-gutter-sm w-56 rounded-md bg-surface-container border border-outline-variant p-gutter-sm z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-variant mb-gutter-xs">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Maya Kapoor</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">maya.kapoor@cadence.io</p>
+              </div>
+              <a href="#bookings" role="menuitem" class="flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-sm">My Bookings</span>
+              </a>
+              <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm rounded px-gutter-md py-gutter-sm text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface font-body text-body-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-sm">Log out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-gutter-2xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Top Banner Slot for API Alerts -->
+      <div id="api-alert-banner" role="alert" hidden class="rounded-md bg-error-surface border border-on-error-surface/30 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-on-error-surface">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">error_outline</span>
+          <span id="api-alert-message" class="font-body text-body-sm text-on-error-surface" data-design-text-token="body-sm">Not enough seats available. Only 12 seats remain for this event.</span>
+        </div>
+        <button id="dismiss-alert-btn" type="button" aria-label="Dismiss alert" class="inline-flex items-center justify-center rounded p-gutter-xs text-on-error-surface hover:bg-surface-container/40 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Breadcrumb & Admin Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../events-discovery-light/EventsDiscoveryLight.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Events</span>
+        </a>
+
+        <!-- Compact Secondary Admin Action Bar -->
+        <div class="inline-flex flex-wrap items-center gap-gutter-sm rounded-md bg-surface border border-outline-variant/50 shadow-[8px_8px_16px_#E2E6ED,-8px_-8px_16px_#FFFFFF] p-gutter-xs" aria-label="Admin actions">
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-surface shadow-[3px_3px_6px_#E1E5EC,-3px_-3px_6px_#FFFFFF] px-gutter-md py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md">Edit Event</span>
+          </button>
+          <button id="admin-add-seats" type="button" class="inline-flex items-center gap-gutter-xs rounded bg-surface shadow-[3px_3px_6px_#E1E5EC,-3px_-3px_6px_#FFFFFF] px-gutter-md py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Add Seats</span>
+          </button>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded bg-error-surface border border-on-error-surface/20 shadow-[3px_3px_6px_#E1E5EC,-3px_-3px_6px_#FFFFFF] px-gutter-md py-gutter-xs text-on-error-surface hover:bg-error-surface/80 font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-md">Delete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Asymmetric Layout (65% Left / 35% Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+
+        <!-- Left Column (Event Info — 8 of 12 cols = ~66%) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <!-- Hero Event Header Card with Diffused Category Visual -->
+          <section aria-labelledby="event-title" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOSqauM2-jkNB94_Q4EQUfMXsNpbCRK8TJWebgbWKGXJJ2BpVANXz6VPqhfAKLbM8YjsQ88IBEJ1Khyf3vLAvBo88XlrkDBnHbfuzjVcoK3D4o1e0QtrErbvijedRj8HHSIPLz7WxOYhvBZO5HUJV4oSQs-sfyFVzDe5J3d2Pb0Nq6e51I2XJ_mvZUyuNPW2DwdMD-PeHI9UWd474iV4xv_Wm1lUvxrPTO8P0qq9jIvggrZb4njr8q5g" alt="Walt Disney Concert Hall stage" class="w-full h-full object-cover">
+              <div class="pointer-events-none absolute inset-0 bg-surface-container/35" aria-hidden="true"></div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-container via-surface-container/40 to-transparent" aria-hidden="true"></div>
+            </div>
+
+            <div class="relative z-10 px-gutter-2xl pb-gutter-2xl pt-gutter-sm -mt-4 flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-concert" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-category-concert px-gutter-md py-gutter-xs text-on-category-concert font-label text-label-md">
+                  <span data-design-text-token="label-md">Concert</span>
+                </span>
+                <span class="inline-flex items-center rounded bg-surface-elevated border border-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">EVT-204</span>
+              </div>
+
+              <h1 id="event-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Ryuichi Sakamoto Tribute: Strings &amp; Synth</h1>
+
+              <!-- Structured Metadata Rows -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-outline-variant">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated border border-outline-variant text-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date &amp; Time</span>
+                    <span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">Sat, Oct 24, 2026</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">8:00 PM – 10:30 PM</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated border border-outline-variant text-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Venue Location</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Walt Disney Concert Hall</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">111 S Grand Ave, Los Angeles</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated border border-outline-variant text-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_seat</span>
+                  </span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Remaining Capacity</span>
+                    <span id="remaining-seats-text" class="font-body text-body-sm text-on-status-warm tabular-nums" data-design-text-token="body-sm">12 seats left</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">400 total capacity</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- About This Event Card -->
+          <section aria-labelledby="about-heading" class="rounded-md bg-surface-container border border-outline-variant p-gutter-2xl flex flex-col gap-gutter-md">
+            <h2 id="about-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">About this event</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              An intimate evening celebrating the compositions of Ryuichi Sakamoto, performed by a twelve-piece chamber string ensemble alongside analog modular synthesizers and concert grand piano. The program spans early acoustic works, film scores, and late ambient pieces arranged specifically for the acoustics of Walt Disney Concert Hall.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Doors open at 7:00 PM PDT with lobby listening installations presented prior to the main performance. Assigned seating is confirmed upon checkout.
+            </p>
+          </section>
+
+          <!-- Subtle Policy Notes -->
+          <section aria-labelledby="policy-heading" class="rounded-md bg-surface-container border border-outline-variant p-gutter-2xl flex flex-col gap-gutter-md">
+            <h2 id="policy-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cancellation &amp; Entry Policy</h2>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <span data-design-text-token="body-sm">Full refunds are available up to 48 hours before doors open. Within 48 hours, tickets may be transferred to another guest in My Bookings.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md text-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="body-sm">Digital QR passes are issued immediately upon booking confirmation. Late seating is held until the first intermission.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Right Column (Sticky Booking Card — 4 of 12 cols = ~34%) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24" aria-label="Ticket booking">
+
+          <!-- Default State: Booking Form -->
+          <div id="booking-form-card" class="rounded-md bg-surface border border-outline-variant/50 p-gutter-2xl shadow-[8px_8px_16px_#E2E6ED,-8px_-8px_16px_#FFFFFF] flex flex-col gap-gutter-xl">
+            <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-lg border-b border-outline-variant">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">$1,498.50</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">/ ticket</span>
+              </div>
+              <span class="inline-flex items-center rounded-full bg-status-warm px-gutter-md py-gutter-xs text-on-status-warm font-label text-label-md tabular-nums" data-design-text-token="label-md">12 left</span>
+            </div>
+
+            <!-- Interactive Quantity Stepper -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <label for="ticket-qty" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tickets</label>
+                <div class="inline-flex items-center rounded bg-surface border border-transparent shadow-[inset_3px_3px_6px_#E1E5EC,inset_-3px_-3px_6px_#FFFFFF]">
+                  <button id="qty-minus" type="button" aria-label="Decrease ticket quantity" class="inline-flex items-center justify-center w-9 h-9 text-on-surface-variant hover:text-on-surface disabled:opacity-40 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <input id="ticket-qty" type="text" readonly value="1" aria-live="polite" class="w-10 text-center bg-transparent border-0 p-0 font-title text-title-md text-on-surface tabular-nums focus:ring-0">
+                  <button id="qty-plus" type="button" aria-label="Increase ticket quantity" class="inline-flex items-center justify-center w-9 h-9 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+              <!-- Inline Validation Error Space -->
+              <p id="qty-error" class="min-h-[20px] font-body text-body-sm text-on-error-surface" role="status" data-design-text-token="body-sm"></p>
+            </div>
+
+            <!-- Itemized Price Breakdown -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+                <span id="breakdown-label" data-design-text-token="body-sm">Price × 1</span>
+                <span id="breakdown-subtotal" class="tabular-nums text-on-surface" data-design-text-token="body-sm">$1,498.50</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+                <span data-design-text-token="body-sm">Service fees</span>
+                <span class="tabular-nums text-on-surface" data-design-text-token="body-sm">$0.00</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md pt-gutter-md mt-gutter-xs border-t border-outline-variant">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total</span>
+                <span id="breakdown-total" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$1,498.50</span>
+              </div>
+            </div>
+
+            <!-- Full-Width Primary CTA -->
+            <button id="confirm-booking-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded bg-primary/10 border border-primary/40 shadow-[4px_4px_10px_#E1E5EC,-4px_-4px_10px_#FFFFFF] px-gutter-lg py-gutter-md text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/20 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Confirm Booking</span>
+            </button>
+          </div>
+
+          <!-- Booking Confirmed Card State -->
+          <div id="booking-confirmed-card" hidden class="rounded-md bg-surface border border-outline-variant/50 p-gutter-2xl shadow-[8px_8px_16px_#E2E6ED,-8px_-8px_16px_#FFFFFF] flex flex-col gap-gutter-xl">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-category-conference px-gutter-md py-gutter-xs text-on-category-conference font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md">Confirmed</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">BKG-204-8491</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Booking Confirmed</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Your digital pass has been issued and sent to maya.kapoor@cadence.io.</p>
+            </div>
+
+            <div class="rounded bg-surface border border-transparent shadow-[inset_3px_3px_6px_#E1E5EC,inset_-3px_-3px_6px_#FFFFFF] p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+                <span data-design-text-token="body-sm">Booking ID</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">BKG-204-8491</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md font-body text-body-sm text-on-surface-variant">
+                <span data-design-text-token="body-sm">Tickets reserved</span>
+                <span id="confirmed-qty" class="tabular-nums text-on-surface" data-design-text-token="body-sm">1</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total Paid</span>
+                <span id="confirmed-total" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$1,498.50</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="#bookings" class="w-full inline-flex items-center justify-center rounded bg-primary/10 border border-primary/40 shadow-[4px_4px_10px_#E1E5EC,-4px_-4px_10px_#FFFFFF] px-gutter-lg py-gutter-md text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/20 hover:border-primary">
+                <span data-design-text-token="label-lg">View in My Bookings</span>
+              </a>
+              <button id="reset-booking-state" type="button" class="w-full inline-flex items-center justify-center rounded px-gutter-md py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Book another ticket</span>
+              </button>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const userMenuBtn = document.getElementById('user-menu-button');
+      const userMenuDropdown = document.getElementById('user-menu-dropdown');
+
+      if (userMenuBtn && userMenuDropdown) {
+        userMenuBtn.addEventListener('click', function () {
+          const isHidden = userMenuDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            userMenuDropdown.removeAttribute('hidden');
+            userMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            userMenuDropdown.setAttribute('hidden', '');
+            userMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!userMenuBtn.contains(e.target) && !userMenuDropdown.contains(e.target)) {
+            userMenuDropdown.setAttribute('hidden', '');
+            userMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const UNIT_PRICE = 1498.50;
+      const MAX_SEATS = 12;
+      let quantity = 1;
+
+      const qtyInput = document.getElementById('ticket-qty');
+      const minusBtn = document.getElementById('qty-minus');
+      const plusBtn = document.getElementById('qty-plus');
+      const qtyError = document.getElementById('qty-error');
+      const breakdownLabel = document.getElementById('breakdown-label');
+      const breakdownSubtotal = document.getElementById('breakdown-subtotal');
+      const breakdownTotal = document.getElementById('breakdown-total');
+      const confirmBtn = document.getElementById('confirm-booking-btn');
+      const bookingFormCard = document.getElementById('booking-form-card');
+      const bookingConfirmedCard = document.getElementById('booking-confirmed-card');
+      const confirmedQty = document.getElementById('confirmed-qty');
+      const confirmedTotal = document.getElementById('confirmed-total');
+      const resetBookingBtn = document.getElementById('reset-booking-state');
+      const alertBanner = document.getElementById('api-alert-banner');
+      const dismissAlertBtn = document.getElementById('dismiss-alert-btn');
+
+      function formatCurrency(amount) {
+        return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderPricing() {
+        const total = UNIT_PRICE * quantity;
+        qtyInput.value = String(quantity);
+        minusBtn.disabled = quantity <= 1;
+        breakdownLabel.textContent = 'Price × ' + quantity;
+        breakdownSubtotal.textContent = formatCurrency(total);
+        breakdownTotal.textContent = formatCurrency(total);
+      }
+
+      minusBtn.addEventListener('click', function () {
+        if (quantity > 1) {
+          quantity--;
+          qtyError.textContent = '';
+          alertBanner.setAttribute('hidden', '');
+          renderPricing();
+        }
+      });
+
+      plusBtn.addEventListener('click', function () {
+        if (quantity < MAX_SEATS) {
+          quantity++;
+          qtyError.textContent = '';
+          alertBanner.setAttribute('hidden', '');
+          renderPricing();
+        } else {
+          qtyError.textContent = 'Maximum ' + MAX_SEATS + ' seats available.';
+          alertBanner.removeAttribute('hidden');
+        }
+      });
+
+      dismissAlertBtn.addEventListener('click', function () {
+        alertBanner.setAttribute('hidden', '');
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        const total = UNIT_PRICE * quantity;
+        confirmedQty.textContent = String(quantity);
+        confirmedTotal.textContent = formatCurrency(total);
+        alertBanner.setAttribute('hidden', '');
+        bookingFormCard.setAttribute('hidden', '');
+        bookingConfirmedCard.removeAttribute('hidden');
+      });
+
+      resetBookingBtn.addEventListener('click', function () {
+        quantity = 1;
+        qtyError.textContent = '';
+        renderPricing();
+        bookingConfirmedCard.setAttribute('hidden', '');
+        bookingFormCard.removeAttribute('hidden');
+      });
+
+      renderPricing();
+    })();
+  </script>
+
+
+</body></html>

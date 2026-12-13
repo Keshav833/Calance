@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0E1015',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'surface-container': '#161922',
+        'on-surface-container': '#F3F4F6',
+        'surface-elevated': '#1C202B',
+        'on-surface-elevated': '#F3F4F6',
+        'outline': '#323846',
+        'outline-variant': '#262B36',
+        'primary': '#E86F3A',
+        'on-primary': '#0E1015',
+        'primary-hover': '#F07D4B',
+        'on-primary-hover': '#0E1015',
+        'disabled-surface': '#1E222D',
+        'on-disabled-surface': '#8B93A1',
+        'category-concert': '#1E2238',
+        'on-category-concert': '#A5B4FC',
+        'category-conference': '#132A24',
+        'on-category-conference': '#6EE7B7',
+        'category-sports': '#122636',
+        'on-category-sports': '#7DD3FC',
+        'category-theatre': '#2A1B33',
+        'on-category-theatre': '#D8B4FE',
+        'status-warm': '#2A1D17',
+        'on-status-warm': '#FDBA8C',
+        'status-neutral': '#1C202B',
+        'on-status-neutral': '#D1D5DB',
+        'status-muted': '#1A1D26',
+        'on-status-muted': '#9CA3AF',
+        'error-surface': '#291619',
+        'on-error-surface': '#FCA5A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '32px',
+        'header-height': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .auth-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(243, 244, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 244, 246, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full bg-surface flex flex-col items-center justify-center px-gutter-lg py-section overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Atmospheric Hall of Seats Background -->
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCCOOmcgKcqkxkPo9WYeo5aDGZOlakQvLarN02f-mwnJE6yQUAi60vqNL84Z2FRIHM0LJC49BemDPACpRuTSM5mHne-Z7ygbK6PidphVjtzfMwEHDYDTZL_5cD3U2oAlnJyevfUu6orOpup_TGNSU8jwd0XvEZ4d5A1rUhFX6zP8qpsyQW3Gttrh_EL_b-HWNZyzM8bZMigmPVSpoyEzGAdOy0g71137t22iLbsn5OPB9a4cBknuvMg" alt class="w-full h-full object-cover opacity-35">
+      <div class="absolute inset-0 bg-surface/75"></div>
+    </div>
+
+    <main class="relative z-10 w-full max-w-md flex flex-col gap-gutter-2xl">
+      <!-- Centered Brand Logo Mark & App Name -->
+      <a href="../events-discovery/EventsDiscovery.html" class="self-center inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#161922" stroke="#262B36" stroke-width="1.5"></rect>
+          <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="#E86F3A" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="8" cy="15" r="1.5" fill="#F3F4F6"></circle>
+        </svg>
+        <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Cadence</span>
+      </a>
+
+      <!-- Elevated Neumorphic Auth Card -->
+      <section aria-labelledby="register-title" class="rounded-lg bg-surface-container border border-outline-variant/60 shadow-[10px_10px_24px_#06070A,-6px_-6px_16px_#1E222E] p-section flex flex-col gap-gutter-xl">
+
+        <!-- Header -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="register-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create your account</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Book seats for concerts, conferences, sports, and theatre.</p>
+        </div>
+
+        <!-- Register Form -->
+        <form id="register-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <!-- Username -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="register-username" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Username</label>
+            <input id="register-username" name="username" type="text" autocomplete="username" value="maya.kapoor" placeholder="Choose a username" required class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- Email (with inline field-level error state) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="register-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" value="maya.kapoor@cadence.io" aria-invalid="true" aria-describedby="register-email-error" placeholder="you@example.com" required class="w-full rounded bg-surface border border-on-error-surface/60 shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 transition-colors duration-state-change ease-state-change">
+            <p id="register-email-error" class="flex items-center gap-gutter-xs font-label text-label-md text-on-error-surface" role="alert">
+              <span class="material-symbols-outlined text-body-sm shrink-0" aria-hidden="true">error_outline</span>
+              <span data-design-text-token="label-md">A user with that email already exists.</span>
+            </p>
+          </div>
+
+          <!-- Password with Eye Toggle & Helper Hint -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="register-password" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</label>
+            <div class="relative flex items-center">
+              <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" minlength="8" required class="w-full rounded bg-surface border-transparent shadow-[inset_3px_3px_6px_#08090D,inset_-2px_-2px_5px_#1F2430] pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary/60 focus:ring-0 transition-colors duration-state-change ease-state-change">
+              <button id="toggle-register-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-gutter-sm inline-flex items-center justify-center rounded p-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">At least 8 characters.</span>
+          </div>
+
+          <!-- Primary CTA -->
+          <button id="register-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center rounded bg-primary shadow-[4px_4px_10px_#08090D,-3px_-3px_8px_#1E222E] px-gutter-lg py-gutter-md text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container">
+            <span data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <!-- Footer Link -->
+        <p class="text-center font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Already have an account?
+          <a href="../auth-login/Login.html" class="font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Sign in</a>
+        </p>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById('register-password');
+      const toggleBtn = document.getElementById('toggle-register-password');
+      const toggleIcon = toggleBtn.querySelector('.material-symbols-outlined');
+      const emailInput = document.getElementById('register-email');
+      const emailError = document.getElementById('register-email-error');
+      const form = document.getElementById('register-form');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', String(isPassword));
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      emailInput.addEventListener('input', function () {
+        if (emailInput.value.trim().toLowerCase() === 'maya.kapoor@cadence.io') {
+          emailInput.setAttribute('aria-invalid', 'true');
+          emailInput.classList.remove('border-outline-variant');
+          emailInput.classList.add('border-on-error-surface/60');
+          emailError.removeAttribute('hidden');
+        } else {
+          emailInput.setAttribute('aria-invalid', 'false');
+          emailInput.classList.remove('border-on-error-surface/60');
+          emailInput.classList.add('border-outline-variant');
+          emailError.setAttribute('hidden', '');
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (emailInput.getAttribute('aria-invalid') === 'true') {
+          emailInput.focus();
+          return;
+        }
+        window.location.href = '../events-discovery/EventsDiscovery.html';
+      });
+    })();
+  </script>
+
+
+</body></html>
