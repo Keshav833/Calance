@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Login from "./Login";
@@ -60,5 +61,19 @@ describe("Login page", () => {
     fillAndSubmit("demo", "secret");
     expect(await screen.findByText("This field is required.")).toBeInTheDocument();
     expect(screen.getByText("Too short.")).toBeInTheDocument();
+  });
+
+  it("keeps input focus while typing", async () => {
+    const user = userEvent.setup();
+    renderLogin();
+    for (const [label, text] of [
+      ["Username", "demo"],
+      ["Password", "secret"],
+    ]) {
+      const input = screen.getByLabelText(label);
+      await user.type(input, text);
+      expect(input).toHaveValue(text);
+      expect(input).toHaveFocus();
+    }
   });
 });
