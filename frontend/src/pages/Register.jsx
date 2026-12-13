@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { normalizeApiError } from "../api/errors";
-import { Button, Input } from "../components/ui";
+import { Button, Input, PasswordInput } from "../components/ui";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const labelClass = "block font-label text-label-lg text-on-surface";
@@ -13,15 +13,26 @@ function Field({ name, label, type = "text", autoComplete, value, onChange, erro
   return (
     <div className="flex flex-col gap-gutter-sm">
       <label htmlFor={name} className={labelClass}>{label}</label>
-      <Input
-        id={name}
-        name={name}
-        type={type}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={onChange}
-        className={inputClass}
-      />
+      {type === "password" ? (
+        <PasswordInput
+          id={name}
+          name={name}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={onChange}
+          className={inputClass}
+        />
+      ) : (
+        <Input
+          id={name}
+          name={name}
+          type={type}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={onChange}
+          className={inputClass}
+        />
+      )}
       {error && <p className={errorText}>{error}</p>}
     </div>
   );

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { normalizeApiError } from "../api/errors";
-import { Button, Input } from "../components/ui";
+import { Button, Input, PasswordInput } from "../components/ui";
 
 const labelClass = "block font-label text-label-lg text-on-surface";
 const inputClass = "border-outline bg-surface-container";
@@ -71,7 +71,7 @@ export default function Login() {
 
             <div className="flex flex-col gap-gutter-sm">
               <label htmlFor="password" className={labelClass}>Password</label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={set("password")} className={inputClass} placeholder="Enter your password" />
+              <PasswordInput id="password" name="password" autoComplete="current-password" value={form.password} onChange={set("password")} className={inputClass} placeholder="Enter your password" />
               {fieldErrors.password && <p className={errorText}>{fieldErrors.password[0]}</p>}
             </div>
 

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const focus =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
@@ -22,6 +24,24 @@ export function Input({ className = "", ...props }) {
       className={`mt-1 block w-full rounded-md border border-outline bg-surface-container px-3 py-2 text-sm text-on-surface shadow-sm placeholder:text-on-surface-variant focus:border-primary ${focus} ${className}`}
       {...props}
     />
+  );
+}
+
+export function PasswordInput({ className = "", ...props }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <Input type={show ? "text" : "password"} className={`pr-14 ${className}`} {...props} />
+      <button
+        type="button"
+        aria-pressed={show}
+        aria-label={show ? "Hide" : "Reveal"}
+        onClick={() => setShow((s) => !s)}
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {show ? "Hide" : "Reveal"}
+      </button>
+    </div>
   );
 }
 
