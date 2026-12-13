@@ -4,9 +4,17 @@ import ThemeToggle from "./ThemeToggle";
 import { Button } from "./ui";
 
 const linkClass = ({ isActive }) =>
-  `rounded-md px-3 py-2 font-label text-label-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-    isActive ? "bg-surface-elevated text-primary" : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface"
+  `relative py-gutter-xs font-label text-label-lg transition-colors duration-200 ${
+    isActive ? "text-on-surface" : "text-on-surface-variant hover:text-on-surface"
   }`;
+
+const BrandMark = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+    <rect x="2" y="2" width="20" height="20" rx="6" fill="var(--color-surface-container)" stroke="var(--color-outline-variant)" strokeWidth="1.5" />
+    <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H16.5" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="8" cy="15" r="1.5" fill="var(--color-on-surface)" />
+  </svg>
+);
 
 export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -18,36 +26,57 @@ export default function Navbar() {
   };
 
   return (
-    <header className="border-b border-outline-variant bg-surface-container">
-      <nav className="mx-auto flex h-header-height max-w-6xl flex-wrap items-center justify-between gap-3 px-gutter-lg">
-        <Link to="/" className="font-headline text-headline-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-          TicketBook
-        </Link>
+    <header className="sticky top-0 z-30 h-header-height border-b border-outline-variant bg-surface">
+      <nav className="mx-auto flex h-full max-w-7xl flex-wrap items-center justify-between gap-gutter-lg px-gutter-lg md:px-gutter-2xl">
+        <div className="flex items-center gap-gutter-2xl">
+          <Link to="/" className="flex items-center gap-gutter-sm rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <BrandMark />
+            <span className="font-headline text-title-lg tracking-tight text-on-surface">Cadence</span>
+          </Link>
 
-        <div className="flex flex-wrap items-center gap-1">
-          <NavLink to="/" end className={linkClass}>Events</NavLink>
-          {isAuthenticated && <NavLink to="/bookings" className={linkClass}>My Bookings</NavLink>}
-          {isAdmin && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
+          {isAuthenticated && (
+            <div className="hidden items-center gap-gutter-xl sm:flex">
+              <NavLink to="/" end className={linkClass}>
+                {({ isActive }) => (
+                  <>
+                    <span className="font-label text-label-lg">Explore Events</span>
+                    {isActive && <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary" aria-hidden="true" />}
+                  </>
+                )}
+              </NavLink>
+              <NavLink to="/bookings" className={linkClass}>
+                <span className="font-label text-label-lg">My Bookings</span>
+              </NavLink>
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-gutter-md">
           <ThemeToggle />
           {isAuthenticated ? (
             <>
-              <span className="font-body text-body-sm text-on-surface-variant">{user?.username}</span>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="hidden items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container px-gutter-md py-gutter-xs font-label text-label-md text-on-surface-variant transition-colors hover:border-outline hover:text-on-surface sm:inline-flex"
+                >
+                  Admin
+                </Link>
+              )}
+              <div className="flex items-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container py-gutter-xs pl-gutter-xs pr-gutter-md">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-outline-variant bg-surface-elevated font-label text-label-md text-on-surface">
+                  {user?.username?.slice(0, 2).toUpperCase()}
+                </span>
+                <span className="hidden font-label text-label-md text-on-surface-variant md:inline">{user?.username}</span>
+              </div>
               <Button variant="secondary" onClick={handleLogout}>Logout</Button>
             </>
           ) : (
             <>
-              <Link to="/login" className="font-label text-label-md text-primary hover:text-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+              <Link to="/login" className="rounded font-label text-label-lg text-primary hover:text-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 Login
               </Link>
-              <Link
-                to="/register"
-                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container"
-              >
-                Register
-              </Link>
+              <Button onClick={() => navigate("/register")}>Register</Button>
             </>
           )}
         </div>
