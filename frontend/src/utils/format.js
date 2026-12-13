@@ -18,8 +18,8 @@ export const seatLabel = (n) =>
 export const hasStarted = (iso) => new Date(iso).getTime() <= Date.now();
 
 export const CATEGORY_STYLES = {
-  concert: "bg-category-concert/10 text-category-concert",
-  conference: "bg-category-conference/10 text-category-conference",
-  sports: "bg-category-sports/10 text-category-sports",
-  theatre: "bg-category-theatre/10 text-category-theatre",
+  concert: "bg-category-concert text-on-category-concert",
+  conference: "bg-category-conference text-on-category-conference",
+  sports: "bg-category-sports text-on-category-sports",
+  theatre: "bg-category-theatre text-on-category-theatre",
 };

@@ -11,7 +11,7 @@ const PARAM_KEYS = [
 ];
 const CATEGORIES = ["concert", "conference", "sports", "theatre"];
 const inputClass =
-  "w-full rounded-md border border-outline-variant bg-surface-elevated px-3 py-2 font-body text-body-sm text-on-surface shadow-sm placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30";
+  "w-full rounded-md border border-outline-variant bg-surface-elevated px-3 py-2 font-body text-body-sm text-on-surface shadow-sm placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
 const labelClass = "block font-label text-label-sm text-on-surface-variant";
 
 const filtersFromParams = (params) =>

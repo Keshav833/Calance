@@ -15,7 +15,7 @@ export default function EventCard({ event, onBook }) {
   return (
     <article className="flex flex-col rounded-lg border border-outline-variant bg-surface-container p-5 shadow-sm">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-headline text-headline-sm text-on-surface">{event.name}</h3>
+        <h3 className="font-headline text-title-lg text-on-surface">{event.name}</h3>
         <span
           className={`shrink-0 rounded-full px-2 py-0.5 font-label text-label-sm capitalize ${
             CATEGORY_STYLES[event.category] ?? "bg-surface-elevated text-on-surface-variant"
@@ -25,9 +25,9 @@ export default function EventCard({ event, onBook }) {
         </span>
       </div>
       <p className="mt-1 font-body text-body-sm text-on-surface-variant">{event.venue}</p>
-      <p className="mt-1 font-body text-body-sm text-on-surface-variant/70">{formatDateTime(event.starts_at)}</p>
+      <p className="mt-1 font-body text-body-sm text-on-surface-variant">{formatDateTime(event.starts_at)}</p>
       <div className="mt-4 flex items-center justify-between">
-        <span className="font-headline text-headline-sm text-on-surface">
+        <span className="font-headline text-title-lg text-on-surface">
           {formatPrice(event.price)}
         </span>
         <span className={`font-body text-body-sm ${soldOut ? "text-error" : "text-on-surface-variant"}`}>
@@ -43,7 +43,7 @@ export default function EventCard({ event, onBook }) {
         Book tickets
       </button>
       {disabled && (
-        <p className="mt-2 text-center font-body text-body-xs text-on-surface-variant/70">{reason}</p>
+        <p className="mt-2 text-center font-body text-label-sm text-on-surface-variant">{reason}</p>
       )}
     </article>
   );

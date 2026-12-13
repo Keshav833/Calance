@@ -5,7 +5,7 @@ import { Button } from "./ui";
 
 const linkClass = ({ isActive }) =>
   `rounded-md px-3 py-2 font-label text-label-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-    isActive ? "bg-primary/10 text-primary" : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface"
+    isActive ? "bg-surface-elevated text-primary" : "text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface"
   }`;
 
 export default function Navbar() {
