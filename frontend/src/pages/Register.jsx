@@ -2,19 +2,18 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { normalizeApiError } from "../api/errors";
-
-const inputClass =
-  "mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+import { Button, Input } from "../components/ui";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const labelClass = "block font-label text-label-lg text-on-surface";
+const inputClass = "border-outline bg-surface-container";
+const errorText = "mt-1 font-body text-body-sm text-on-error-surface";
 
 function Field({ name, label, type = "text", autoComplete, value, onChange, error }) {
   return (
-    <div>
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
-        {label}
-      </label>
-      <input
+    <div className="flex flex-col gap-gutter-sm">
+      <label htmlFor={name} className={labelClass}>{label}</label>
+      <Input
         id={name}
         name={name}
         type={type}
@@ -23,7 +22,7 @@ function Field({ name, label, type = "text", autoComplete, value, onChange, erro
         onChange={onChange}
         className={inputClass}
       />
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {error && <p className={errorText}>{error}</p>}
     </div>
   );
 }
@@ -70,47 +69,46 @@ export default function Register() {
   };
 
   const fieldProps = (name, label, type = "text", autoComplete) => ({
-    name,
-    label,
-    type,
-    autoComplete,
+    name, label, type, autoComplete,
     value: form[name],
     onChange: set(name),
     error: fieldErrors[name]?.[0],
   });
 
   return (
-    <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-16">
-      <h1 className="text-2xl font-bold text-gray-900">Create account</h1>
-      <p className="mt-1 text-sm text-gray-600">Join TicketBook to book events.</p>
+    <div className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center bg-surface px-gutter-lg py-section">
+      <main className="flex w-full max-w-md flex-col gap-gutter-2xl">
+        <div className="text-center">
+          <h1 className="font-headline text-headline-lg text-on-surface">Create account</h1>
+          <p className="mt-1 font-body text-body-md text-on-surface-variant">Join TicketBook to book events.</p>
+        </div>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        {formError && (
-          <div role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-            {formError}
-          </div>
-        )}
+        <section className="flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface-container p-section shadow-lg">
+          {formError && (
+            <div role="alert" className="flex items-center gap-gutter-sm rounded bg-error-surface px-gutter-md py-gutter-sm text-on-error-surface">
+              <span className="font-body text-body-sm">{formError}</span>
+            </div>
+          )}
 
-        <Field {...fieldProps("username", "Username", "text", "username")} />
-        <Field {...fieldProps("email", "Email", "email", "email")} />
-        <Field {...fieldProps("password", "Password", "password", "new-password")} />
-        <Field {...fieldProps("confirmPassword", "Confirm password", "password", "new-password")} />
+          <form onSubmit={onSubmit} className="flex flex-col gap-gutter-lg" noValidate>
+            <Field {...fieldProps("username", "Username", "text", "username")} />
+            <Field {...fieldProps("email", "Email", "email", "email")} />
+            <Field {...fieldProps("password", "Password", "password", "new-password")} />
+            <Field {...fieldProps("confirmPassword", "Confirm password", "password", "new-password")} />
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? "Creating account…" : "Register"}
-        </button>
-      </form>
+            <Button type="submit" disabled={submitting} className="w-full">
+              {submitting ? "Creating account…" : "Register"}
+            </Button>
+          </form>
 
-      <p className="mt-4 text-center text-sm text-gray-600">
-        Already have an account?{" "}
-        <Link to="/login" className="font-medium text-indigo-700 hover:underline">
-          Log in
-        </Link>
-      </p>
+          <p className="text-center font-body text-body-sm text-on-surface-variant">
+            Already have an account?{" "}
+            <Link to="/login" className="font-label text-label-md text-primary hover:text-primary-hover">
+              Log in
+            </Link>
+          </p>
+        </section>
+      </main>
     </div>
   );
 }
