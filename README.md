@@ -63,8 +63,8 @@ python manage.py runserver        # http://localhost:8000  (API under /api)
 
 | User | Username | Password | Role |
 |---|---|---|---|
-| Admin | `admin` | `admin-dev-password` | staff |
-| Demo | `demo` | `demo-dev-password` | regular user |
+| Admin | `admin` | `admin12` | staff |
+| Demo | `demo` | `demo123` | regular user |
 
 These defaults are for local development only; they are not used on the hosted site.
 
@@ -161,6 +161,8 @@ The hosted version uses Render (API + PostgreSQL) and Vercel (frontend).
 | `SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD` | passwords for the seeded demo accounts |
 
 `backend/.env.example` documents these.
+
+**Hosted demo credentials** (https://calance.onrender.com API, Vercel frontend): `admin` / `admin123` (staff) and `demo` / `demo123`. These are public demo accounts for evaluation — do not reuse these passwords anywhere else.
 
 **Frontend (Vercel, root directory `frontend`):** build with `npm run build`, output `dist`, and set `VITE_API_URL` to the API's `/api` URL at build time. `frontend/vercel.json` rewrites all paths to `index.html` so client-side routes survive a refresh.
 
