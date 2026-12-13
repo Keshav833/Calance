@@ -63,7 +63,7 @@ python manage.py runserver        # http://localhost:8000  (API under /api)
 
 | User | Username | Password | Role |
 |---|---|---|---|
-| Admin | `Keshav` | `Kalu1234` | staff |
+| Admin | `admin` | `admin-dev-password` | staff |
 | Demo | `demo` | `demo-dev-password` | regular user |
 
 These defaults are for local development only; they are not used on the hosted site.

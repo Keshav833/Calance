@@ -129,17 +129,17 @@ class Command(BaseCommand):
                 username="admin",
                 defaults={"email": "admin@example.com", "is_staff": True},
             )
-            if admin_created:
-                admin.set_password(options["admin_password"])
-                admin.save(update_fields=["password"])
+            admin.set_password(options["admin_password"])
+            admin.is_staff = True
+            admin.is_active = True
+            admin.save()
 
             demo, demo_created = user_model.objects.get_or_create(
                 username="demo",
                 defaults={"email": "demo@example.com", "is_staff": False},
             )
-            if demo_created:
-                demo.set_password(options["demo_password"])
-                demo.save(update_fields=["password"])
+            demo.set_password(options["demo_password"])
+            demo.save()
 
             events_created = 0
             events_existed = 0
