@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import EventCard from "../components/EventCard";
-import BookingModal from "../components/BookingModal";
-import Toast from "../components/Toast";
 import { listEvents, searchEvents } from "../api/events";
 import { normalizeApiError } from "../api/errors";
 
@@ -44,8 +42,7 @@ export default function EventsPage() {
   const [rangeError, setRangeError] = useState("");
   const reqId = useRef(0);
   const debounce = useRef();
-  const [bookingEvent, setBookingEvent] = useState(null);
-  const [toast, setToast] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => setDraft(filters), [filters]);
 
@@ -179,31 +176,15 @@ export default function EventsPage() {
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event) => (
-            <EventCard key={event.id} event={event} onBook={setBookingEvent} />
+            <EventCard
+              key={event.id}
+              event={event}
+              onBook={(e) => navigate(`/events/${e.id}`)}
+            />
           ))}
         </div>
       )}
 
-      {bookingEvent && (
-        <BookingModal
-          event={bookingEvent}
-          onClose={() => setBookingEvent(null)}
-          onBooked={(booking) => {
-            setEvents((prev) =>
-              prev.map((e) =>
-                e.id === bookingEvent.id
-                  ? { ...e, seats_available: e.seats_available - booking.tickets }
-                  : e
-              )
-            );
-            setToast({
-              type: "success",
-              message: `Booked ${booking.tickets} ticket(s) for ${bookingEvent.name}.`,
-            });
-          }}
-        />
-      )}
-      <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
   );
 }
