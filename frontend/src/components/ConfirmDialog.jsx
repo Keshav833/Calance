@@ -35,22 +35,22 @@ export default function ConfirmDialog({
         ref={dialogRef}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm rounded-lg border border-outline-variant bg-surface-container p-6 shadow-xl focus:outline-none"
+        className="neu-lg w-full max-w-sm rounded-md border border-outline-variant bg-surface-container p-6 shadow-xl focus:outline-none"
       >
-        <h2 id="confirm-title" className="font-headline text-headline-md text-on-surface">{title}</h2>
-        {message && <p className="mt-2 font-body text-body-sm text-on-surface-variant">{message}</p>}
+        <h2 id="confirm-title" className="font-headline text-headline-lg text-on-surface">{title}</h2>
+        {message && <p className="mt-2 font-body text-body-md text-on-surface-variant">{message}</p>}
         {error && (
-          <div role="alert" className="mt-3 rounded-md bg-error-surface px-3 py-2 font-body text-body-sm text-on-error-surface">{error}</div>
+          <div role="alert" className="mt-3 rounded border border-on-error-surface bg-error-surface px-3 py-2 font-body text-body-sm text-on-error-surface">{error}</div>
         )}
         <div className="mt-5 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="rounded-md bg-surface-elevated px-4 py-2 font-label text-label-lg text-on-surface-variant hover:bg-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="button" onClick={onClose} className="rounded border border-outline-variant px-4 py-2 font-label text-label-lg text-on-surface-variant transition-colors hover:border-outline hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             Back
           </button>
           <button
             type="button"
             onClick={onConfirm}
             disabled={submitting}
-            className={`rounded-md px-4 py-2 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`neu-btn rounded px-4 py-2 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60 ${
               danger
                 ? "bg-on-error-surface text-surface-container hover:opacity-90 focus-visible:ring-on-error-surface"
                 : "bg-primary text-on-primary hover:bg-primary-hover focus-visible:ring-primary"
