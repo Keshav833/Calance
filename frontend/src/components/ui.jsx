@@ -18,28 +18,34 @@ export function Button({ variant = "primary", className = "", ...props }) {
   );
 }
 
+const inputBase =
+  "block w-full rounded border border-transparent bg-surface px-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant neu-inset transition-colors focus:border-primary focus:outline-none";
+
 export function Input({ className = "", ...props }) {
-  return (
-    <input
-      className={`mt-1 block w-full rounded-md border border-outline bg-surface-container px-3 py-2 text-sm text-on-surface shadow-sm placeholder:text-on-surface-variant focus:border-primary ${focus} ${className}`}
-      {...props}
-    />
-  );
+  return <input className={`${inputBase} ${className}`} {...props} />;
 }
+
+const EyeIcon = ({ off }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
+    {off && <path d="M4 4l16 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}
+  </svg>
+);
 
 export function PasswordInput({ className = "", ...props }) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
-      <Input type={show ? "text" : "password"} className={`pr-14 ${className}`} {...props} />
+      <Input type={show ? "text" : "password"} className={`pr-12 ${className}`} {...props} />
       <button
         type="button"
         aria-pressed={show}
         aria-label={show ? "Hide" : "Reveal"}
         onClick={() => setShow((s) => !s)}
-        className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 font-label text-label-sm text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1.5 text-on-surface-variant transition-colors hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        {show ? "Hide" : "Reveal"}
+        <EyeIcon off={show} />
       </button>
     </div>
   );

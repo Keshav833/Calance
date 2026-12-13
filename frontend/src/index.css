@@ -35,6 +35,8 @@
   --neu: 6px 6px 14px rgba(166, 180, 200, 0.55), -5px -5px 12px rgba(255, 255, 255, 0.9);
   --neu-inset: inset 3px 3px 6px rgba(166, 180, 200, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
   --neu-sm: 3px 3px 6px rgba(166, 180, 200, 0.5), -2px -2px 5px rgba(255, 255, 255, 0.85);
+  --neu-lg: 10px 10px 24px rgba(120, 135, 160, 0.35), -6px -6px 16px rgba(255, 255, 255, 0.9);
+  --neu-btn: 4px 4px 10px rgba(166, 180, 200, 0.5), -3px -3px 8px rgba(255, 255, 255, 0.85);
 }
 
 .dark {
@@ -56,11 +58,32 @@
   --neu: 6px 6px 14px #07080b, -5px -5px 12px #1e222e;
   --neu-inset: inset 3px 3px 6px #08090d, inset -2px -2px 5px #1f2430;
   --neu-sm: 3px 3px 6px #08090d, -2px -2px 5px #1f2430;
+  --neu-lg: 10px 10px 24px #06070a, -6px -6px 16px #1e222e;
+  --neu-btn: 4px 4px 10px #08090d, -3px -3px 8px #1e222e;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .neu { box-shadow: var(--neu); }
 .neu-inset { box-shadow: var(--neu-inset); }
 .neu-sm { box-shadow: var(--neu-sm); }
+.neu-lg { box-shadow: var(--neu-lg); }
+.neu-btn { box-shadow: var(--neu-btn); }
+
+.auth-bg {
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.dark .auth-bg {
+  background-image:
+    linear-gradient(to right, rgba(243, 244, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 244, 246, 0.03) 1px, transparent 1px);
+}
 .glass-header {
   background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
   backdrop-filter: blur(12px);
