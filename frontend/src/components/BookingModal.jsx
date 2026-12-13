@@ -73,17 +73,17 @@ export default function BookingModal({ event, onClose, onBooked }) {
         tabIndex={-1}
         onKeyDown={onDialogKey}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl focus:outline-none"
+        className="w-full max-w-md rounded-lg border border-outline-variant bg-surface-container p-6 shadow-xl focus:outline-none"
       >
-        <h2 id="booking-title" className="text-xl font-bold text-gray-900">
+        <h2 id="booking-title" className="font-headline text-headline-md text-on-surface">
           Book — {event.name}
         </h2>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 font-body text-body-sm text-on-surface-variant">
           {formatPrice(event.price)} per ticket · {event.seats_available} seats left
         </p>
 
         {error && (
-          <div role="alert" className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div role="alert" className="mt-3 rounded-md bg-error-surface px-3 py-2 font-body text-body-sm text-on-error-surface">
             {error}
           </div>
         )}
@@ -93,11 +93,11 @@ export default function BookingModal({ event, onClose, onBooked }) {
             type="button"
             aria-label="Decrease ticket count"
             onClick={() => setTickets((t) => clamp(t - 1, max))}
-            className="h-9 w-9 rounded-md border border-gray-300 text-lg font-bold text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="h-9 w-9 rounded-md border border-outline-variant font-headline text-title-lg text-on-surface hover:bg-surface-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             −
           </button>
-          <label className="flex-1 text-sm font-medium text-gray-700">
+          <label className="flex-1 font-label text-label-md text-on-surface-variant">
             Tickets
             <input
               type="number"
@@ -105,20 +105,20 @@ export default function BookingModal({ event, onClose, onBooked }) {
               max={max}
               value={tickets}
               onChange={onQty}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="mt-1 block w-full rounded-md border border-outline-variant bg-surface-elevated px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </label>
           <button
             type="button"
             aria-label="Increase ticket count"
             onClick={() => setTickets((t) => clamp(t + 1, max))}
-            className="h-9 w-9 rounded-md border border-gray-300 text-lg font-bold text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="h-9 w-9 rounded-md border border-outline-variant font-headline text-title-lg text-on-surface hover:bg-surface-elevated focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             +
           </button>
         </div>
 
-        <p className="mt-4 text-right text-lg font-bold text-gray-900">
+        <p className="mt-4 text-right font-headline text-headline-md text-on-surface">
           Total: {formatPrice(Number(event.price) * tickets)}
         </p>
 
@@ -126,7 +126,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="rounded-md bg-surface-elevated px-4 py-2 font-label text-label-lg text-on-surface-variant hover:bg-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Cancel
           </button>
@@ -134,7 +134,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
             type="button"
             onClick={confirm}
             disabled={submitting}
-            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Booking…" : "Confirm booking"}
           </button>
