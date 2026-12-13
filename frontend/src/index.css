@@ -35,11 +35,11 @@
   --color-on-status-neutral: #d1d5db;
   --color-status-muted: #1a1d26;
   --color-on-status-muted: #9ca3af;
-  --neu: 6px 6px 14px rgba(166, 180, 200, 0.55), -5px -5px 12px rgba(255, 255, 255, 0.9);
-  --neu-inset: inset 3px 3px 6px rgba(166, 180, 200, 0.45), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
-  --neu-sm: 3px 3px 6px rgba(166, 180, 200, 0.5), -2px -2px 5px rgba(255, 255, 255, 0.85);
-  --neu-lg: 10px 10px 24px rgba(120, 135, 160, 0.35), -6px -6px 16px rgba(255, 255, 255, 0.9);
-  --neu-btn: 4px 4px 10px rgba(166, 180, 200, 0.5), -3px -3px 8px rgba(255, 255, 255, 0.85);
+  --neu: 6px 6px 14px #d8dde6, -5px -5px 12px #ffffff;
+  --neu-inset: inset 3px 3px 6px #dce0e8, inset -3px -3px 6px #ffffff;
+  --neu-sm: 3px 3px 6px #d8dde6, -2px -2px 5px #ffffff;
+  --neu-lg: 10px 10px 24px #d8dde6, -6px -6px 16px #ffffff;
+  --neu-btn: 4px 4px 10px #d8dde6, -3px -3px 8px #ffffff;
 }
 
 .dark {

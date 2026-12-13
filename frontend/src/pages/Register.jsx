@@ -40,7 +40,17 @@ function Field({ name, label, type = "text", autoComplete, placeholder, value, o
           onChange={onChange}
         />
       )}
-      {error && <p className={errorText}>{error}</p>}
+      {error ? (
+        <p className="flex items-center gap-1.5 font-label text-label-md text-on-error-surface">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12 8v5M12 16h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          {error}
+        </p>
+      ) : name === "password" ? (
+        <span className="font-body text-body-sm text-on-surface-variant">At least 8 characters.</span>
+      ) : null}
     </div>
   );
 }
@@ -101,10 +111,10 @@ export default function Register() {
           <span className="font-headline text-headline-md tracking-tight text-on-surface">Cadence</span>
         </Link>
 
-        <section className="neu-lg flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface-container p-section">
+        <section className="neu-lg flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface p-section dark:bg-surface-container">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-lg text-on-surface">Create your account</h1>
-            <p className="font-body text-body-md text-on-surface-variant">Join Cadence to book events.</p>
+            <p className="font-body text-body-md text-on-surface-variant">Book seats for concerts, conferences, sports, and theatre.</p>
           </div>
 
           {formError && (

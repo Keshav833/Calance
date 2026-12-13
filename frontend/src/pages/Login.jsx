@@ -60,7 +60,7 @@ export default function Login() {
           <span className="font-headline text-headline-md tracking-tight text-on-surface">Cadence</span>
         </Link>
 
-        <section className="neu-lg flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface-container p-section">
+        <section className="neu-lg flex flex-col gap-gutter-xl rounded-lg border border-outline-variant bg-surface p-section dark:bg-surface-container">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-lg text-on-surface">Welcome back</h1>
             <p className="font-body text-body-md text-on-surface-variant">Sign in to manage your tickets and bookings.</p>
